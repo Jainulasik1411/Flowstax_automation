@@ -1,0 +1,17 @@
+{
+  "name": "flowstax-demo-tests",
+  "version": "1.0.0",
+  "description": "Playwright tests for FlowStax Demo",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:flowstax": "playwright test FlowstaxDemo.spec.js --headed"
+  },
+  "keywords": ["playwright", "testing", "automation"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

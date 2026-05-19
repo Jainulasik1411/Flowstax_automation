@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+  <meta charset='utf-8'>
+  <title>TestNG reports</title>
+
+    <link type="text/css" href="testng-reports1.css" rel="stylesheet" id="ultra" />
+    <link type="text/css" href="testng-reports.css" rel="stylesheet" id="retro" disabled="false"/>
+    <script type="text/javascript" src="jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="testng-reports.js"></script>
+    <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type='text/javascript'>
+      google.load('visualization', '1', {packages:['table']});
+      google.setOnLoadCallback(drawTable);
+      var suiteTableInitFunctions = new Array();
+      var suiteTableData = new Array();
+    </script>
+    <!--
+      <script type="text/javascript" src="jquery-ui/js/jquery-ui-1.8.16.custom.min.js"></script>
+     -->
+  </head>
+
+  <body>    <div class="top-banner-root">
+      <span class="top-banner-title-font">Test results</span>
+      <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
+      <br/>
+      <span class="top-banner-font-1">1 suite, 8 failed tests</span>
+    </div> <!-- top-banner-root -->
+    <div class="navigator-root">
+      <div class="navigator-suite-header">
+        <span>All suites</span>
+        <a href="#" title="Collapse/expand all the suites" class="collapse-all-link">
+          <img src="collapseall.gif" class="collapse-all-icon">
+          </img> <!-- collapse-all-icon -->
+        </a> <!-- collapse-all-link -->
+      </div> <!-- navigator-suite-header -->
+      <div class="suite">
+        <div class="rounded-window">
+          <div class="suite-header light-rounded-window-top">
+            <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" class="navigator-link">
+              <span class="suite-name border-failed">E-Commerce API Test Suite</span>
+            </a> <!-- navigator-link -->
+          </div> <!-- suite-header light-rounded-window-top -->
+          <div class="navigator-suite-content">
+            <div class="suite-section-title">
+              <span>Info</span>
+            </div> <!-- suite-section-title -->
+            <div class="suite-section-content">
+              <ul>
+                <li>
+                  <a href="#" panel-name="test-xml-E_Commerce_API_Test_Suite" class="navigator-link ">
+                    <span>C:\TestClaudeFile\APITesting\RestAssuredProject\testng.xml</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="testlist-E_Commerce_API_Test_Suite" class="navigator-link ">
+                    <span class="test-stats">3 tests</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="group-E_Commerce_API_Test_Suite" class="navigator-link ">
+                    <span>0 groups</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="times-E_Commerce_API_Test_Suite" class="navigator-link ">
+                    <span>Times</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="reporter-E_Commerce_API_Test_Suite" class="navigator-link ">
+                    <span>Reporter output</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="ignored-methods-E_Commerce_API_Test_Suite" class="navigator-link ">
+                    <span>Ignored methods</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="chronological-E_Commerce_API_Test_Suite" class="navigator-link ">
+                    <span>Chronological view</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+              </ul>
+            </div> <!-- suite-section-content -->
+            <div class="result-section">
+              <div class="suite-section-title">
+                <span>Results</span>
+              </div> <!-- suite-section-title -->
+              <div class="suite-section-content">
+                <ul>
+                  <li>
+                    <span class="method-stats">33 methods, 8 failed,  2 skipped,  23 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" class="hide-methods failed suite-E_Commerce_API_Test_Suite"> (hide)</a> <!-- hide-methods failed suite-E_Commerce_API_Test_Suite -->
+                      <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" class="show-methods failed suite-E_Commerce_API_Test_Suite"> (show)</a> <!-- show-methods failed suite-E_Commerce_API_Test_Suite -->
+                    </span>
+                    <div class="method-list-content failed suite-E_Commerce_API_Test_Suite">
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testAddSingleProductToCart">testAddSingleProductToCart</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testAddToCart">testAddToCart</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testCartDiscountCalculation">testCartDiscountCalculation</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testGetSingleCart">testGetSingleCart</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testGetSingleProduct">testGetSingleProduct</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testLoginSuccess">testLoginSuccess</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testRefreshTokenInvalid">testRefreshTokenInvalid</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testUpdateCart">testUpdateCart</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content failed suite-E_Commerce_API_Test_Suite -->
+                  </li>
+                  <li>
+                    <span class="method-list-title skipped">Skipped methods</span>
+                    <span class="show-or-hide-methods skipped">
+                      <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" class="hide-methods skipped suite-E_Commerce_API_Test_Suite"> (hide)</a> <!-- hide-methods skipped suite-E_Commerce_API_Test_Suite -->
+                      <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" class="show-methods skipped suite-E_Commerce_API_Test_Suite"> (show)</a> <!-- show-methods skipped suite-E_Commerce_API_Test_Suite -->
+                    </span>
+                    <div class="method-list-content skipped suite-E_Commerce_API_Test_Suite">
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testAccessWithValidToken">testAccessWithValidToken</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testRefreshTokenSuccess">testRefreshTokenSuccess</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content skipped suite-E_Commerce_API_Test_Suite -->
+                  </li>
+                  <li>
+                    <span class="method-list-title passed">Passed methods</span>
+                    <span class="show-or-hide-methods passed">
+                      <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" class="hide-methods passed suite-E_Commerce_API_Test_Suite"> (hide)</a> <!-- hide-methods passed suite-E_Commerce_API_Test_Suite -->
+                      <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" class="show-methods passed suite-E_Commerce_API_Test_Suite"> (show)</a> <!-- show-methods passed suite-E_Commerce_API_Test_Suite -->
+                    </span>
+                    <div class="method-list-content passed suite-E_Commerce_API_Test_Suite">
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testAccessWithInvalidToken">testAccessWithInvalidToken</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testAccessWithoutToken">testAccessWithoutToken</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testAddProduct">testAddProduct</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testDeleteCart">testDeleteCart</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testDeleteProduct">testDeleteProduct</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testGetAllCarts">testGetAllCarts</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testGetAllCategories">testGetAllCategories</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testGetAllProducts">testGetAllProducts</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testGetCartByUser">testGetCartByUser</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testGetCartNotFound">testGetCartNotFound</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testGetProductNotFound">testGetProductNotFound</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testGetProductsByCategory">testGetProductsByCategory</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testGetProductsWithPagination">testGetProductsWithPagination</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testGetSmartphones">testGetSmartphones</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testLoginEmptyBody">testLoginEmptyBody</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testLoginMissingUsername">testLoginMissingUsername</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.AuthenticationTests" class="method navigator-link" hash-for-method="testLoginWrongPassword">testLoginWrongPassword</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.CartsAPITests" class="method navigator-link" hash-for-method="testPatchCart">testPatchCart</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testResponseTime">testResponseTime</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testSearchProducts">testSearchProducts</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testSearchProductsNoResult">testSearchProductsNoResult</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testUpdateProductPATCH">testUpdateProductPATCH</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-E_Commerce_API_Test_Suite" title="com.api.tests.ProductsAPITests" class="method navigator-link" hash-for-method="testUpdateProductPUT">testUpdateProductPUT</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content passed suite-E_Commerce_API_Test_Suite -->
+                  </li>
+                </ul>
+              </div> <!-- suite-section-content -->
+            </div> <!-- result-section -->
+          </div> <!-- navigator-suite-content -->
+        </div> <!-- rounded-window -->
+      </div> <!-- suite -->
+    </div> <!-- navigator-root -->
+    <div class="wrapper">
+      <div class="main-panel-root">
+        <div panel-name="suite-E_Commerce_API_Test_Suite" class="panel E_Commerce_API_Test_Suite">
+          <div class="suite-E_Commerce_API_Test_Suite-class-failed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="failed.png"/>
+              <span class="class-name">com.api.tests.CartsAPITests</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="testAddSingleProductToCart">
+                  </a> <!-- testAddSingleProductToCart -->
+                  <span class="method-name">testAddSingleProductToCart</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+Expected status code &lt;200&gt; but was &lt;201&gt;.
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:135)
+	at io.restassured.specification.ResponseSpecification$statusCode$0.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:143)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.statusCode(ValidatableResponseOptionsImpl.java:89)
+	at com.api.tests.CartsAPITests.testAddSingleProductToCart(CartsAPITests.java:160)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(POST - Add single product to cart)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testAddToCart">
+                  </a> <!-- testAddToCart -->
+                  <span class="method-name">testAddToCart</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+Expected status code &lt;200&gt; but was &lt;201&gt;.
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:135)
+	at io.restassured.specification.ResponseSpecification$statusCode$0.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:143)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.statusCode(ValidatableResponseOptionsImpl.java:89)
+	at com.api.tests.CartsAPITests.testAddToCart(CartsAPITests.java:127)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(POST - Add products to cart (like Flipkart Add to Cart))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testCartDiscountCalculation">
+                  </a> <!-- testCartDiscountCalculation -->
+                  <span class="method-name">testCartDiscountCalculation</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+JSON path total doesn&apos;t match.
+Expected: a value greater than &lt;0.0&gt;
+  Actual: &lt;4794.8F&gt;
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:270)
+	at io.restassured.specification.ResponseSpecification$body$1.callCurrent(Unknown Source)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+	at io.restassured.specification.ResponseSpecification$body$1.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:117)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.body(ValidatableResponseOptionsImpl.java:244)
+	at com.api.tests.CartsAPITests.testCartDiscountCalculation(CartsAPITests.java:250)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(GET - Verify cart discount & total calculation)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetSingleCart">
+                  </a> <!-- testGetSingleCart -->
+                  <span class="method-name">testGetSingleCart</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+JSON path total doesn&apos;t match.
+Expected: a value greater than &lt;0.0&gt;
+  Actual: &lt;103774.85F&gt;
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:270)
+	at io.restassured.specification.ResponseSpecification$body$1.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:117)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.body(ValidatableResponseOptionsImpl.java:244)
+	at com.api.tests.CartsAPITests.testGetSingleCart(CartsAPITests.java:58)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(GET - Single cart by ID)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testUpdateCart">
+                  </a> <!-- testUpdateCart -->
+                  <span class="method-name">testUpdateCart</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+JSON path total doesn&apos;t match.
+Expected: a value greater than &lt;0.0&gt;
+  Actual: &lt;170999.92F&gt;
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:270)
+	at io.restassured.specification.ResponseSpecification$body$1.callCurrent(Unknown Source)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+	at io.restassured.specification.ResponseSpecification$body$1.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:117)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.body(ValidatableResponseOptionsImpl.java:244)
+	at com.api.tests.CartsAPITests.testUpdateCart(CartsAPITests.java:191)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(PUT - Update cart (change quantities))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-E_Commerce_API_Test_Suite-class-failed -->
+          <div class="suite-E_Commerce_API_Test_Suite-class-failed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="failed.png"/>
+              <span class="class-name">com.api.tests.ProductsAPITests</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetSingleProduct">
+                  </a> <!-- testGetSingleProduct -->
+                  <span class="method-name">testGetSingleProduct</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+JSON path price doesn&apos;t match.
+Expected: a value greater than &lt;0.0&gt;
+  Actual: &lt;9.99F&gt;
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:270)
+	at io.restassured.specification.ResponseSpecification$body$1.callCurrent(Unknown Source)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+	at io.restassured.specification.ResponseSpecification$body$1.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.body(ResponseSpecificationImpl.groovy:117)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.body(ValidatableResponseOptionsImpl.java:244)
+	at com.api.tests.ProductsAPITests.testGetSingleProduct(ProductsAPITests.java:87)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(GET - Single product by ID)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-E_Commerce_API_Test_Suite-class-failed -->
+          <div class="suite-E_Commerce_API_Test_Suite-class-failed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="failed.png"/>
+              <span class="class-name">com.api.tests.AuthenticationTests</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="testLoginSuccess">
+                  </a> <!-- testLoginSuccess -->
+                  <span class="method-name">testLoginSuccess</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+Expected status code &lt;200&gt; but was &lt;400&gt;.
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallConstructor(CallSiteArray.java:57)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:263)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:45)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:125)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:139)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:171)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:135)
+	at io.restassured.specification.ResponseSpecification$statusCode$0.callCurrent(Unknown Source)
+	at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCallCurrent(CallSiteArray.java:49)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:171)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:143)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.statusCode(ValidatableResponseOptionsImpl.java:89)
+	at com.api.tests.AuthenticationTests.testLoginSuccess(AuthenticationTests.java:44)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(POST - Login with valid credentials)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testRefreshTokenInvalid">
+                  </a> <!-- testRefreshTokenInvalid -->
+                  <span class="method-name">testRefreshTokenInvalid</span>
+                  <div class="stack-trace">java.lang.AssertionError: 1 expectation failed.
+Expected status code &lt;401&gt; but was &lt;403&gt;.
+
+	at org.codehaus.groovy.runtime.callsite.ConstructorSite$ConstructorSiteNoUnwrapNoCoerce.callConstructor(ConstructorSite.java:108)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callConstructor(AbstractCallSite.java:277)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure.validate(ResponseSpecificationImpl.groovy:512)
+	at io.restassured.internal.ResponseSpecificationImpl$HamcrestAssertionClosure$validate$1.call(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.validateResponseIfRequired(ResponseSpecificationImpl.groovy:696)
+	at io.restassured.internal.ResponseSpecificationImpl.this$2$validateResponseIfRequired(ResponseSpecificationImpl.groovy)
+	at org.codehaus.groovy.runtime.callsite.PlainObjectMetaMethodSite.doInvoke(PlainObjectMetaMethodSite.java:43)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite$PogoCachedMethodSiteNoUnwrapNoCoerce.invoke(PogoMetaMethodSite.java:198)
+	at org.codehaus.groovy.runtime.callsite.PogoMetaMethodSite.callCurrent(PogoMetaMethodSite.java:62)
+	at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:185)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:135)
+	at io.restassured.specification.ResponseSpecification$statusCode$0.callCurrent(Unknown Source)
+	at io.restassured.internal.ResponseSpecificationImpl.statusCode(ResponseSpecificationImpl.groovy:143)
+	at io.restassured.internal.ValidatableResponseOptionsImpl.statusCode(ValidatableResponseOptionsImpl.java:89)
+	at com.api.tests.AuthenticationTests.testRefreshTokenInvalid(AuthenticationTests.java:191)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 16 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(POST - Refresh token with invalid refreshToken)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-E_Commerce_API_Test_Suite-class-failed -->
+          <div class="suite-E_Commerce_API_Test_Suite-class-skipped">
+            <div class="main-panel-header rounded-window-top">
+              <img src="skipped.png"/>
+              <span class="class-name">com.api.tests.AuthenticationTests</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="testAccessWithValidToken">
+                  </a> <!-- testAccessWithValidToken -->
+                  <span class="method-name">testAccessWithValidToken</span>
+                  <div class="stack-trace">java.lang.Throwable: Method com.api.tests.AuthenticationTests.testAccessWithValidToken() on instance com.api.tests.AuthenticationTests@4c371370 depends on not successfully finished methods 
+[com.api.tests.AuthenticationTests.testLoginSuccess() on instance com.api.tests.AuthenticationTests@4c371370]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 3 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(GET - Access protected endpoint with valid token)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testRefreshTokenSuccess">
+                  </a> <!-- testRefreshTokenSuccess -->
+                  <span class="method-name">testRefreshTokenSuccess</span>
+                  <div class="stack-trace">java.lang.Throwable: Method com.api.tests.AuthenticationTests.testRefreshTokenSuccess() on instance com.api.tests.AuthenticationTests@4c371370 depends on not successfully finished methods 
+[com.api.tests.AuthenticationTests.testLoginSuccess() on instance com.api.tests.AuthenticationTests@4c371370]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+... Removed 3 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(POST - Refresh token with valid refreshToken)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-E_Commerce_API_Test_Suite-class-skipped -->
+          <div class="suite-E_Commerce_API_Test_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.api.tests.CartsAPITests</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="testDeleteCart">
+                  </a> <!-- testDeleteCart -->
+                  <span class="method-name">testDeleteCart</span>
+                  <em>
+(DELETE - Remove cart (like clearing Flipkart cart))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetAllCarts">
+                  </a> <!-- testGetAllCarts -->
+                  <span class="method-name">testGetAllCarts</span>
+                  <em>
+(GET - List all carts)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetCartByUser">
+                  </a> <!-- testGetCartByUser -->
+                  <span class="method-name">testGetCartByUser</span>
+                  <em>
+(GET - Carts for a specific user)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetCartNotFound">
+                  </a> <!-- testGetCartNotFound -->
+                  <span class="method-name">testGetCartNotFound</span>
+                  <em>
+(GET - Cart not found (negative))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testPatchCart">
+                  </a> <!-- testPatchCart -->
+                  <span class="method-name">testPatchCart</span>
+                  <em>
+(PATCH - Partial update cart (single product qty))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-E_Commerce_API_Test_Suite-class-passed -->
+          <div class="suite-E_Commerce_API_Test_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.api.tests.ProductsAPITests</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="testAddProduct">
+                  </a> <!-- testAddProduct -->
+                  <span class="method-name">testAddProduct</span>
+                  <em>
+(POST - Add a new product)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testDeleteProduct">
+                  </a> <!-- testDeleteProduct -->
+                  <span class="method-name">testDeleteProduct</span>
+                  <em>
+(DELETE - Delete product)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetAllCategories">
+                  </a> <!-- testGetAllCategories -->
+                  <span class="method-name">testGetAllCategories</span>
+                  <em>
+(GET - List all product categories)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetAllProducts">
+                  </a> <!-- testGetAllProducts -->
+                  <span class="method-name">testGetAllProducts</span>
+                  <em>
+(GET - List all products (default pagination))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetProductNotFound">
+                  </a> <!-- testGetProductNotFound -->
+                  <span class="method-name">testGetProductNotFound</span>
+                  <em>
+(GET - Product not found (negative test))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetProductsByCategory">
+                  </a> <!-- testGetProductsByCategory -->
+                  <span class="method-name">testGetProductsByCategory</span>
+                  <em>
+(GET - Products filtered by category 'laptops')                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetProductsWithPagination">
+                  </a> <!-- testGetProductsWithPagination -->
+                  <span class="method-name">testGetProductsWithPagination</span>
+                  <em>
+(GET - Products with custom limit & skip (pagination))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testGetSmartphones">
+                  </a> <!-- testGetSmartphones -->
+                  <span class="method-name">testGetSmartphones</span>
+                  <em>
+(GET - Products by category 'smartphones')                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testResponseTime">
+                  </a> <!-- testResponseTime -->
+                  <span class="method-name">testResponseTime</span>
+                  <em>
+(GET - Response time under 5 seconds)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testSearchProducts">
+                  </a> <!-- testSearchProducts -->
+                  <span class="method-name">testSearchProducts</span>
+                  <em>
+(GET - Search products by keyword)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testSearchProductsNoResult">
+                  </a> <!-- testSearchProductsNoResult -->
+                  <span class="method-name">testSearchProductsNoResult</span>
+                  <em>
+(GET - Search products with no results)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testUpdateProductPATCH">
+                  </a> <!-- testUpdateProductPATCH -->
+                  <span class="method-name">testUpdateProductPATCH</span>
+                  <em>
+(PATCH - Partial update product (price only))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testUpdateProductPUT">
+                  </a> <!-- testUpdateProductPUT -->
+                  <span class="method-name">testUpdateProductPUT</span>
+                  <em>
+(PUT - Update product (full))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-E_Commerce_API_Test_Suite-class-passed -->
+          <div class="suite-E_Commerce_API_Test_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.api.tests.AuthenticationTests</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="testAccessWithInvalidToken">
+                  </a> <!-- testAccessWithInvalidToken -->
+                  <span class="method-name">testAccessWithInvalidToken</span>
+                  <em>
+(GET - Access protected endpoint with invalid token)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testAccessWithoutToken">
+                  </a> <!-- testAccessWithoutToken -->
+                  <span class="method-name">testAccessWithoutToken</span>
+                  <em>
+(GET - Access protected endpoint without token)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testLoginEmptyBody">
+                  </a> <!-- testLoginEmptyBody -->
+                  <span class="method-name">testLoginEmptyBody</span>
+                  <em>
+(POST - Login with empty body)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testLoginMissingUsername">
+                  </a> <!-- testLoginMissingUsername -->
+                  <span class="method-name">testLoginMissingUsername</span>
+                  <em>
+(POST - Login with missing username)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="testLoginWrongPassword">
+                  </a> <!-- testLoginWrongPassword -->
+                  <span class="method-name">testLoginWrongPassword</span>
+                  <em>
+(POST - Login with wrong password)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-E_Commerce_API_Test_Suite-class-passed -->
+        </div> <!-- panel E_Commerce_API_Test_Suite -->
+        <div panel-name="test-xml-E_Commerce_API_Test_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">C:\TestClaudeFile\APITesting\RestAssuredProject\testng.xml</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
+&lt;suite thread-count=&quot;2&quot; parallel=&quot;classes&quot; name=&quot;E-Commerce API Test Suite&quot; guice-stage=&quot;DEVELOPMENT&quot;&gt;
+  &lt;test thread-count=&quot;2&quot; parallel=&quot;classes&quot; name=&quot;Authentication Tests&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;com.api.tests.AuthenticationTests&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- Authentication Tests --&gt;
+  &lt;test thread-count=&quot;2&quot; parallel=&quot;classes&quot; name=&quot;Products API Tests&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;com.api.tests.ProductsAPITests&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- Products API Tests --&gt;
+  &lt;test thread-count=&quot;2&quot; parallel=&quot;classes&quot; name=&quot;Carts API Tests&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;com.api.tests.CartsAPITests&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- Carts API Tests --&gt;
+&lt;/suite&gt; &lt;!-- E-Commerce API Test Suite --&gt;
+            </pre>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="testlist-E_Commerce_API_Test_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Tests for E-Commerce API Test Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <ul>
+              <li>
+                <span class="test-name">Authentication Tests (1 class)</span>
+              </li>
+              <li>
+                <span class="test-name">Products API Tests (1 class)</span>
+              </li>
+              <li>
+                <span class="test-name">Carts API Tests (1 class)</span>
+              </li>
+            </ul>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="group-E_Commerce_API_Test_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Groups for E-Commerce API Test Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="times-E_Commerce_API_Test_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Times for E-Commerce API Test Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="times-div">
+              <script type="text/javascript">
+suiteTableInitFunctions.push('tableData_E_Commerce_API_Test_Suite');
+function tableData_E_Commerce_API_Test_Suite() {
+var data = new google.visualization.DataTable();
+data.addColumn('number', 'Number');
+data.addColumn('string', 'Method');
+data.addColumn('string', 'Class');
+data.addColumn('number', 'Time (ms)');
+data.addRows(33);
+data.setCell(0, 0, 0)
+data.setCell(0, 1, 'testLoginSuccess')
+data.setCell(0, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(0, 3, 2452);
+data.setCell(1, 0, 1)
+data.setCell(1, 1, 'testGetAllProducts')
+data.setCell(1, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(1, 3, 1684);
+data.setCell(2, 0, 2)
+data.setCell(2, 1, 'testAccessWithInvalidToken')
+data.setCell(2, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(2, 3, 990);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'testUpdateProductPUT')
+data.setCell(3, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(3, 3, 970);
+data.setCell(4, 0, 4)
+data.setCell(4, 1, 'testUpdateCart')
+data.setCell(4, 2, 'com.api.tests.CartsAPITests')
+data.setCell(4, 3, 882);
+data.setCell(5, 0, 5)
+data.setCell(5, 1, 'testGetAllCategories')
+data.setCell(5, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(5, 3, 586);
+data.setCell(6, 0, 6)
+data.setCell(6, 1, 'testAddProduct')
+data.setCell(6, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(6, 3, 565);
+data.setCell(7, 0, 7)
+data.setCell(7, 1, 'testGetProductsByCategory')
+data.setCell(7, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(7, 3, 542);
+data.setCell(8, 0, 8)
+data.setCell(8, 1, 'testGetSmartphones')
+data.setCell(8, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(8, 3, 503);
+data.setCell(9, 0, 9)
+data.setCell(9, 1, 'testGetProductsWithPagination')
+data.setCell(9, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(9, 3, 500);
+data.setCell(10, 0, 10)
+data.setCell(10, 1, 'testGetAllCarts')
+data.setCell(10, 2, 'com.api.tests.CartsAPITests')
+data.setCell(10, 3, 494);
+data.setCell(11, 0, 11)
+data.setCell(11, 1, 'testSearchProducts')
+data.setCell(11, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(11, 3, 463);
+data.setCell(12, 0, 12)
+data.setCell(12, 1, 'testDeleteProduct')
+data.setCell(12, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(12, 3, 451);
+data.setCell(13, 0, 13)
+data.setCell(13, 1, 'testRefreshTokenInvalid')
+data.setCell(13, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(13, 3, 445);
+data.setCell(14, 0, 14)
+data.setCell(14, 1, 'testGetSingleCart')
+data.setCell(14, 2, 'com.api.tests.CartsAPITests')
+data.setCell(14, 3, 445);
+data.setCell(15, 0, 15)
+data.setCell(15, 1, 'testSearchProductsNoResult')
+data.setCell(15, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(15, 3, 429);
+data.setCell(16, 0, 16)
+data.setCell(16, 1, 'testLoginWrongPassword')
+data.setCell(16, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(16, 3, 424);
+data.setCell(17, 0, 17)
+data.setCell(17, 1, 'testDeleteCart')
+data.setCell(17, 2, 'com.api.tests.CartsAPITests')
+data.setCell(17, 3, 423);
+data.setCell(18, 0, 18)
+data.setCell(18, 1, 'testUpdateProductPATCH')
+data.setCell(18, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(18, 3, 417);
+data.setCell(19, 0, 19)
+data.setCell(19, 1, 'testPatchCart')
+data.setCell(19, 2, 'com.api.tests.CartsAPITests')
+data.setCell(19, 3, 415);
+data.setCell(20, 0, 20)
+data.setCell(20, 1, 'testLoginMissingUsername')
+data.setCell(20, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(20, 3, 411);
+data.setCell(21, 0, 21)
+data.setCell(21, 1, 'testGetCartByUser')
+data.setCell(21, 2, 'com.api.tests.CartsAPITests')
+data.setCell(21, 3, 406);
+data.setCell(22, 0, 22)
+data.setCell(22, 1, 'testLoginEmptyBody')
+data.setCell(22, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(22, 3, 393);
+data.setCell(23, 0, 23)
+data.setCell(23, 1, 'testAddToCart')
+data.setCell(23, 2, 'com.api.tests.CartsAPITests')
+data.setCell(23, 3, 392);
+data.setCell(24, 0, 24)
+data.setCell(24, 1, 'testCartDiscountCalculation')
+data.setCell(24, 2, 'com.api.tests.CartsAPITests')
+data.setCell(24, 3, 388);
+data.setCell(25, 0, 25)
+data.setCell(25, 1, 'testAddSingleProductToCart')
+data.setCell(25, 2, 'com.api.tests.CartsAPITests')
+data.setCell(25, 3, 386);
+data.setCell(26, 0, 26)
+data.setCell(26, 1, 'testGetProductNotFound')
+data.setCell(26, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(26, 3, 385);
+data.setCell(27, 0, 27)
+data.setCell(27, 1, 'testAccessWithoutToken')
+data.setCell(27, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(27, 3, 383);
+data.setCell(28, 0, 28)
+data.setCell(28, 1, 'testGetCartNotFound')
+data.setCell(28, 2, 'com.api.tests.CartsAPITests')
+data.setCell(28, 3, 375);
+data.setCell(29, 0, 29)
+data.setCell(29, 1, 'testGetSingleProduct')
+data.setCell(29, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(29, 3, 207);
+data.setCell(30, 0, 30)
+data.setCell(30, 1, 'testResponseTime')
+data.setCell(30, 2, 'com.api.tests.ProductsAPITests')
+data.setCell(30, 3, 170);
+data.setCell(31, 0, 31)
+data.setCell(31, 1, 'testRefreshTokenSuccess')
+data.setCell(31, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(31, 3, 0);
+data.setCell(32, 0, 32)
+data.setCell(32, 1, 'testAccessWithValidToken')
+data.setCell(32, 2, 'com.api.tests.AuthenticationTests')
+data.setCell(32, 3, 0);
+window.suiteTableData['E_Commerce_API_Test_Suite']= { tableData: data, tableDiv: 'times-div-E_Commerce_API_Test_Suite'}
+return data;
+}
+              </script>
+              <span class="suite-total-time">Total running time: 17 seconds</span>
+              <div id="times-div-E_Commerce_API_Test_Suite">
+              </div> <!-- times-div-E_Commerce_API_Test_Suite -->
+            </div> <!-- times-div -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="reporter-E_Commerce_API_Test_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Reporter output for E-Commerce API Test Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="ignored-methods-E_Commerce_API_Test_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">0 ignored methods</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="chronological-E_Commerce_API_Test_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Methods in chronological order</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.api.tests.AuthenticationTests</div> <!-- chronological-class-name -->
+              <div class="configuration-class before">
+                <span class="method-name">setup</span>
+                <span class="method-start">0 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testLoginSuccess</span>
+                <span class="method-start">562 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testLoginWrongPassword</span>
+                <span class="method-start">3024 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testLoginMissingUsername</span>
+                <span class="method-start">3452 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testLoginEmptyBody</span>
+                <span class="method-start">3866 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testAccessWithInvalidToken</span>
+                <span class="method-start">4262 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testAccessWithoutToken</span>
+                <span class="method-start">5254 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testRefreshTokenInvalid</span>
+                <span class="method-start">5640 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-class after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">6105 ms</span>
+              </div> <!-- configuration-class after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.api.tests.ProductsAPITests</div> <!-- chronological-class-name -->
+              <div class="configuration-class before">
+                <span class="method-name">setup</span>
+                <span class="method-start">6225 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="test-method">
+                <span class="method-name">testGetAllProducts</span>
+                <span class="method-start">6227 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testGetProductsWithPagination</span>
+                <span class="method-start">7913 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testGetSingleProduct</span>
+                <span class="method-start">8415 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testGetProductNotFound</span>
+                <span class="method-start">8625 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testSearchProducts</span>
+                <span class="method-start">9012 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testSearchProductsNoResult</span>
+                <span class="method-start">9477 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testGetAllCategories</span>
+                <span class="method-start">9909 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testGetProductsByCategory</span>
+                <span class="method-start">10498 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testGetSmartphones</span>
+                <span class="method-start">11047 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testAddProduct</span>
+                <span class="method-start">11557 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testUpdateProductPUT</span>
+                <span class="method-start">12122 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testUpdateProductPATCH</span>
+                <span class="method-start">13095 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testDeleteProduct</span>
+                <span class="method-start">13515 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testResponseTime</span>
+                <span class="method-start">13968 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-class after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">14140 ms</span>
+              </div> <!-- configuration-class after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.api.tests.CartsAPITests</div> <!-- chronological-class-name -->
+              <div class="configuration-class before">
+                <span class="method-name">setup</span>
+                <span class="method-start">14169 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="test-method">
+                <span class="method-name">testGetAllCarts</span>
+                <span class="method-start">14170 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testGetSingleCart</span>
+                <span class="method-start">14667 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testGetCartNotFound</span>
+                <span class="method-start">15115 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testGetCartByUser</span>
+                <span class="method-start">15492 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testAddToCart</span>
+                <span class="method-start">15900 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testAddSingleProductToCart</span>
+                <span class="method-start">16295 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testUpdateCart</span>
+                <span class="method-start">16683 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testPatchCart</span>
+                <span class="method-start">17567 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">testDeleteCart</span>
+                <span class="method-start">17984 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">testCartDiscountCalculation</span>
+                <span class="method-start">18409 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-class after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">18800 ms</span>
+              </div> <!-- configuration-class after -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+      </div> <!-- main-panel-root -->
+    </div> <!-- wrapper -->
+  </body>
+<script type="text/javascript" src="testng-reports2.js"></script>
+</html>

@@ -1,0 +1,3 @@
+Bias means unfair behavior. In AI testing, bias detection means checking whether the AI gives different results for similar inputs like male vs female names or different countries. If results change unfairly, we report it as bias.
+
+Bias means unfair difference in results. In testing, we give similar inputs and change only one factor like gender or name. If the output changes unfairly for the same type of input, we detect it as bias.

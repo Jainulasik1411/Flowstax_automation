@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comms.AI Test Report - 2026-01-25 21:42:55</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .test-metadata {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .metadata-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .metadata-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .summary-card h3 {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .summary-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .summary-card.total .value {
+            color: #667eea;
+        }
+        
+        .summary-card.passed .value {
+            color: #28a745;
+        }
+        
+        .summary-card.failed .value {
+            color: #dc3545;
+        }
+        
+        .summary-card.duration .value {
+            color: #ffc107;
+            font-size: 24px;
+        }
+        
+        .summary-card.success-rate .value {
+            color: #28a745;
+        }
+        
+        .test-details {
+            padding: 30px;
+        }
+        
+        .test-details h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .steps-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .steps-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .steps-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        .steps-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .steps-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .steps-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .timestamp {
+            color: #6c757d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Comms.AI Dynamic Test Report</h1>
+            <p>Test Execution: January 25, 2026 at 21:42:55</p>
+        </div>
+        
+        <div class="test-metadata">
+            <div class="metadata-grid">
+                <div class="metadata-item">
+                    <span class="metadata-label">Test Case ID</span>
+                    <span class="metadata-value">TC-001</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Environment</span>
+                    <span class="metadata-value">UAT</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Test User</span>
+                    <span class="metadata-value">testuser@gmail.com</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Framework</span>
+                    <span class="metadata-value">Dynamic Data-Driven</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="summary">
+            <div class="summary-card total">
+                <h3>Total Steps</h3>
+                <div class="value">17</div>
+            </div>
+            
+            <div class="summary-card passed">
+                <h3>Passed</h3>
+                <div class="value">17</div>
+            </div>
+            
+            <div class="summary-card failed">
+                <h3>Failed</h3>
+                <div class="value">0</div>
+            </div>
+            
+            <div class="summary-card duration">
+                <h3>Duration</h3>
+                <div class="value">91.04s</div>
+            </div>
+            
+            <div class="summary-card success-rate">
+                <h3>Success Rate</h3>
+                <div class="value">100.0%</div>
+            </div>
+        </div>
+        
+        <div class="test-details">
+            <h2>📋 Test Steps Details</h2>
+            <table class="steps-table">
+                <thead>
+                    <tr>
+                        <th style="width: 60px;">#</th>
+                        <th>Step Name</th>
+                        <th style="width: 100px;">Time</th>
+                        <th style="width: 120px;">Duration</th>
+                        <th style="width: 100px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><span class="step-number">1</span></td>
+                        <td>
+                            Navigate to UAT
+                            
+                        </td>
+                        <td class="timestamp">21:43:01</td>
+                        <td>2.27s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">2</span></td>
+                        <td>
+                            Enter email address
+                            
+                        </td>
+                        <td class="timestamp">21:43:01</td>
+                        <td>0.11s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">3</span></td>
+                        <td>
+                            Enter password
+                            
+                        </td>
+                        <td class="timestamp">21:43:01</td>
+                        <td>0.06s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">4</span></td>
+                        <td>
+                            Click Login and wait for redirect
+                            
+                        </td>
+                        <td class="timestamp">21:43:05</td>
+                        <td>3.86s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">5</span></td>
+                        <td>
+                            Click Create Narrative button
+                            
+                        </td>
+                        <td class="timestamp">21:43:06</td>
+                        <td>1.02s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">6</span></td>
+                        <td>
+                            Fill narrative name: AI-Powered Product Launch 2026
+                            
+                        </td>
+                        <td class="timestamp">21:43:06</td>
+                        <td>0.04s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">7</span></td>
+                        <td>
+                            Submit narrative creation
+                            
+                        </td>
+                        <td class="timestamp">21:43:07</td>
+                        <td>1.29s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">8</span></td>
+                        <td>
+                            Fill context description (dynamic)
+                            
+                        </td>
+                        <td class="timestamp">21:43:09</td>
+                        <td>1.46s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">9</span></td>
+                        <td>
+                            Click Generate Context (Standard)
+                            
+                        </td>
+                        <td class="timestamp">21:43:09</td>
+                        <td>0.68s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">10</span></td>
+                        <td>
+                            AI Context Generation Complete
+                            
+                        </td>
+                        <td class="timestamp">21:43:44</td>
+                        <td>34.64s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">11</span></td>
+                        <td>
+                            Navigate to Strategy step
+                            
+                        </td>
+                        <td class="timestamp">21:43:44</td>
+                        <td>0.09s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">12</span></td>
+                        <td>
+                            Fill strategy description (dynamic)
+                            
+                        </td>
+                        <td class="timestamp">21:43:45</td>
+                        <td>1.39s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">13</span></td>
+                        <td>
+                            Click Generate Strategy
+                            
+                        </td>
+                        <td class="timestamp">21:43:45</td>
+                        <td>0.09s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">14</span></td>
+                        <td>
+                            AI Strategy Generation Complete
+                            
+                        </td>
+                        <td class="timestamp">21:44:24</td>
+                        <td>38.27s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">15</span></td>
+                        <td>
+                            Save narrative as draft
+                            
+                        </td>
+                        <td class="timestamp">21:44:24</td>
+                        <td>0.40s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">16</span></td>
+                        <td>
+                            Verify navigation to narratives list
+                            
+                        </td>
+                        <td class="timestamp">21:44:25</td>
+                        <td>0.91s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="step-number">17</span></td>
+                        <td>
+                            Verify narrative in list
+                            
+                        </td>
+                        <td class="timestamp">21:44:26</td>
+                        <td>0.96s</td>
+                        <td><span class="status-badge status-pass">✅ PASS</span></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>🎯 Dynamic Test Automation Framework - Config-Driven | Data-Driven | Environment-Agnostic</p>
+            <p>Report generated on January 25, 2026 at 21:44:26</p>
+        </div>
+    </div>
+</body>
+</html>

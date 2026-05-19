@@ -16,17 +16,39 @@ class BaseClass {
       const context = await chromium.launchPersistentContext(this.profilePath, {
         headless: process.env.CI ? true : false,
         viewport: null,
+        acceptDownloads: false,
         recordVideo: process.env.CI ? { dir: 'videos/' } : undefined,
+        userPrefs: {
+          'download.default_directory': `C:\\Users\\jainu\\Downloads`,
+          'download.prompt_for_download': false,
+          'download.directory_upgrade': true,
+          'savefile.default_directory': `C:\\Users\\jainu\\Downloads`,
+          'plugins.always_open_pdf_externally': false,
+          'plugins.pdf_use_skia_renderer': false,
+        },
         args: [
           '--start-maximized', 
           '--force-device-scale-factor=1',
           '--disable-background-timer-throttling',
           '--disable-backgrounding-occluded-windows',
-          '--disable-renderer-backgrounding'
+          '--disable-renderer-backgrounding',
+          '--disable-cache',
+          '--aggressive-cache-discard',
+          '--disable-application-cache',
+          '--disable-offline-load-stale-cache',
+          '--disk-cache-size=0',
+          '--disable-features=DownloadBubble,DownloadBubbleV2',
         ]
       });
       this.browser = context;
       this.page = context.pages()[0] || await context.newPage();
+
+      // Clear cookies and storage at the start of every run
+      await context.clearCookies();
+      await this.page.evaluate(() => {
+        try { localStorage.clear(); } catch(e) {}
+        try { sessionStorage.clear(); } catch(e) {}
+      });
     } else if (browserType.toLowerCase() === 'firefox') {
       this.browser = await firefox.launch({ headless: false });
       const context = await this.browser.newContext({ viewport: null });
@@ -34,8 +56,28 @@ class BaseClass {
     }
   }
 
+  async clearBrowserData() {
+    try {
+      // Clear cookies
+      await this.browser.clearCookies();
+      // Clear localStorage and sessionStorage
+      await this.page.evaluate(() => {
+        try { localStorage.clear(); } catch(e) {}
+        try { sessionStorage.clear(); } catch(e) {}
+        try {
+          if ('caches' in window) {
+            caches.keys().then(names => names.forEach(name => caches.delete(name)));
+          }
+        } catch(e) {}
+      });
+      console.log('✅ Browser cache and cookies cleared');
+    } catch (err) {
+      console.warn('⚠️ Could not fully clear browser data:', err.message);
+    }
+  }
+
   async urlLaunch(url) {
-    await this.page.goto(url);
+    await this.page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
   }
 
   async clickAddNew() {
@@ -193,6 +235,37 @@ class BaseClass {
   async PleaseSelect() {
     await this.page.click("xpath=(//*[text()='Please select'])[1]");
   }
+
+  async History() {
+    await this.page.click("xpath=//*[text()='History']");
+  }
+
+  async threedotkycverfi() {
+    await this.page.waitForTimeout(2000);
+    try {
+      await this.page.click("xpath=(//*[@tabindex='0'])[16]", { timeout: 5000 });
+    } catch (error) {
+      await this.page.evaluate(() => {
+        const element = document.evaluate("(//*[@tabindex='0'])[16]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+        if (element) element.click();
+      });
+    }
+  }
+  async uploadFileDirect(selector, filePath) {
+    try {
+      console.log('Direct upload (no click):', filePath);
+      if (!fs.existsSync(filePath)) throw new Error(`File does not exist: ${filePath}`);
+      const xpathSelector = selector.startsWith('xpath=') ? selector : `xpath=${selector}`;
+      await this.page.waitForSelector(xpathSelector, { state: 'attached', timeout: 10000 });
+      await this.page.setInputFiles(xpathSelector, filePath);
+      await this.page.waitForTimeout(1000);
+      console.log('Direct upload successful:', filePath);
+    } catch (err) {
+      console.error('Direct upload failed:', err.message);
+      throw err;
+    }
+  }
+
   async uploadFile(selector, filePath) {
     try {
       console.log('Uploading file:', filePath, 'to selector:', selector);
@@ -308,7 +381,12 @@ class BaseClass {
       const loginBtn = "xpath=//*[text()='Login']";
       await this.page.waitForSelector(loginBtn, { state: 'visible', timeout: 10000 });
       await this.page.click(loginBtn);
-      await this.page.waitForTimeout(1000);
+      // Wait for login to complete - either dashboard loads or error appears
+      await this.page.waitForFunction(() => {
+        const url = window.location.href;
+        return !url.includes('#/login') || document.querySelector('flt-semantics') !== null;
+      }, { timeout: 30000 }).catch(() => {});
+      await this.page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
     } catch (err) {
       console.error('performLogin failed:', err.message);
       try { await this.screenCapture('performLogin_error'); } catch (e) {}
@@ -331,6 +409,8 @@ class BaseClass {
       const logout = document.evaluate("//*[text()='Logout']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
       if (logout) logout.click();
     });
+    // Wait for logout to complete - login page should appear
+    await this.page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
   }
 
   async clearAndTypeText(xpath, newText) {
@@ -433,7 +513,34 @@ class BaseClass {
   }
 
   async EyeButton() {
-    await this.page.click("xpath=//flt-semantics[@role='button' and @tabindex='0' and contains(@style, 'transform: matrix(1, 0, 0, 1, 100, 7.5)')]");
+    try {
+      // Try fixed position first
+      await this.page.click("xpath=//flt-semantics[@role='button' and @tabindex='0' and contains(@style, 'transform: matrix(1, 0, 0, 1, 100, 7.5)')]", { timeout: 5000 });
+    } catch {
+      try {
+        // Try any view/eye icon button - first button in the row
+        await this.page.evaluate(() => {
+          const buttons = Array.from(document.querySelectorAll('flt-semantics[role="button"][tabindex="0"]'));
+          // Find button with eye/view style transform
+          const eyeBtn = buttons.find(el => {
+            const style = el.getAttribute('style') || '';
+            return style.includes('matrix(1, 0, 0, 1') && 
+                   (style.includes(', 100,') || style.includes(', 90,') || style.includes(', 80,') || style.includes(', 110,') || style.includes(', 120,'));
+          });
+          if (eyeBtn) {
+            eyeBtn.scrollIntoView({ block: 'center' });
+            eyeBtn.click();
+          } else {
+            // fallback: click first action button visible in list
+            if (buttons.length > 0) buttons[0].click();
+          }
+        });
+        await this.page.waitForTimeout(1000);
+      } catch (e) {
+        console.error('EyeButton failed:', e.message);
+        throw e;
+      }
+    }
   }
 
   async clickAutoCompleteByIndex(index) {
@@ -456,7 +563,32 @@ class BaseClass {
     }
   }
 
-  async threedot() {
+  async threedot2() {
+    await this.page.waitForTimeout(2000);
+    try {
+      await this.page.click("xpath=(//*[@tabindex='0'])[16]", { timeout: 5000 });
+    } catch (error) {
+      await this.page.evaluate(() => {
+        const element = document.evaluate("(//*[@tabindex='0'])[16]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+        if (element) element.click();
+      });
+    }
+  }
+
+  async threedott() {
+    await this.page.waitForTimeout(2000);
+    try {
+      await this.page.click("xpath=(//*[@tabindex='0'])[17]", { timeout: 5000 });
+    } catch (error) {
+      await this.page.evaluate(() => {
+        const element = document.evaluate("(//*[@tabindex='0'])[18]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+        if (element) element.click();
+      });
+    }
+  }
+
+  
+  async threedott2() {
     await this.page.waitForTimeout(2000);
     try {
       await this.page.click("xpath=(//*[@tabindex='0'])[18]", { timeout: 5000 });
@@ -478,6 +610,31 @@ class BaseClass {
         if (element) element.click();
       });
     }
+  }
+
+  async downloadFile(triggerAction, saveAs = null) {
+    const downloadsDir = path.resolve('./downloads');
+    if (!fs.existsSync(downloadsDir)) fs.mkdirSync(downloadsDir, { recursive: true });
+
+    const [download] = await Promise.all([
+      this.page.waitForEvent('download'),
+      triggerAction()
+    ]);
+
+    // Use the real filename from the server
+    const suggestedName = download.suggestedFilename();
+    const fileName = saveAs || suggestedName || `download_${Date.now()}`;
+    const savePath = path.join(downloadsDir, fileName);
+    await download.saveAs(savePath);
+
+    // Open the file in a new browser tab so user can see it in the browser itself
+    const absolutePath = path.resolve(savePath).replace(/\\/g, '/');
+    const fileUrl = `file:///${absolutePath}`;
+    const newPage = await this.browser.newPage();
+    await newPage.goto(fileUrl);
+
+    console.log(`✅ File downloaded and opened in browser: ${savePath}`);
+    return savePath;
   }
 
   async clickByExactText(text) {

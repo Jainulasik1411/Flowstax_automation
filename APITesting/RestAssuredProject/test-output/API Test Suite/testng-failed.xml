@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="2" parallel="classes" name="Failed suite [API Test Suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="2" parallel="classes" name="User API Tests(failed)">
+    <classes>
+      <class name="com.api.tests.UserAPITests">
+        <methods>
+          <include name="testGetSingleUser"/>
+          <include name="testUpdateUserPUT"/>
+          <include name="tearDown"/>
+          <include name="testDeleteUser"/>
+          <include name="setup"/>
+          <include name="testUpdateUserPATCH"/>
+          <include name="testGetAllUsers"/>
+          <include name="testCreateUser"/>
+          <include name="testGetUserNotFound"/>
+        </methods>
+      </class> <!-- com.api.tests.UserAPITests -->
+    </classes>
+  </test> <!-- User API Tests(failed) -->
+  <test thread-count="2" parallel="classes" name="Authentication Tests(failed)">
+    <classes>
+      <class name="com.api.tests.AuthenticationTests">
+        <methods>
+          <include name="testLoginUnsuccessful"/>
+          <include name="testRegisterSuccessful"/>
+          <include name="testRegisterUnsuccessful"/>
+          <include name="tearDown"/>
+          <include name="testLoginSuccessful"/>
+          <include name="setup"/>
+          <include name="testAuthenticationHeaders"/>
+        </methods>
+      </class> <!-- com.api.tests.AuthenticationTests -->
+    </classes>
+  </test> <!-- Authentication Tests(failed) -->
+</suite> <!-- Failed suite [API Test Suite] -->

@@ -1,0 +1,11 @@
+Launch this url :https://staging.flow.stax.run/#/login
+
+//In registered email and password field :
+Username : branch_COPS_stag@gmail.com
+use tab action to navigate to password field , then enter this password
+Password : olvH~jMjqdmX-lYdecx3
+
+//Click 'Login' button
+
+After login , Click 'Add new' button
+Run fastly as i command without giving instructions ..

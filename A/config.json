@@ -1,0 +1,36 @@
+{
+  "test_settings": {
+    "default_environment": "UAT",
+    "browser": "chromium",
+    "headless": false,
+    "timeout": 10000,
+    "screenshot_on_failure": true,
+    "video_recording": false
+  },
+  "environments": {
+    "UAT": {
+      "url": "https://uat.app.comms.ai",
+      "name": "UAT Environment"
+    },
+    "PROD": {
+      "url": "https://app.comms.ai",
+      "name": "Production Environment"
+    }
+  },
+  "wait_times": {
+    "ai_generation_timeout": 60000,
+    "page_load_timeout": 10000,
+    "element_timeout": 5000
+  },
+  "reporting": {
+    "output_directory": "C:/TestClaudeFile/reports",
+    "generate_html": true,
+    "generate_json": true,
+    "generate_screenshots": true,
+    "timestamp_format": "%Y%m%d_%H%M%S"
+  },
+  "retry_settings": {
+    "max_retries": 3,
+    "retry_delay": 2
+  }
+}

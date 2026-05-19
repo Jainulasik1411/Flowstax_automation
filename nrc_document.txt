@@ -1,0 +1,4 @@
+NRC Document Sample
+This is a sample NRC document for upload testing.
+Document Type: NRC Front Page
+Date: 2025-12-17

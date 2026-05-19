@@ -1,0 +1,70 @@
+# QUICK START GUIDE - Fix Temp-Profile Problem
+========================================
+
+## 📋 WHAT I DID FOR YOU
+
+1. ✅ Created cleanup script: **cleanup_temp_profiles.bat** (or .ps1 for PowerShell)
+2. ✅ Updated: **playwright.config.js** (prevents future temp folders)
+3. ✅ Created: **TEMP_PROFILE_FIX_README.txt** (detailed explanation)
+4. ✅ Created: **monitor_temp_profiles.bat** (verify the fix)
+
+## ⚡ QUICK FIX (3 simple steps)
+
+### Step 1: Clean Up Now
+**Option A (Simple):**
+- Double-click: `cleanup_temp_profiles.bat`
+
+**Option B (Better - if you have PowerShell):**
+- Right-click: `cleanup_temp_profiles.ps1`
+- Select "Run with PowerShell"
+
+This will:
+- Stop all browser/node processes
+- Delete ALL 800+ temp-profile folders
+- Free up 40-80GB of disk space
+
+### Step 2: Verify Your Config
+Your `playwright.config.js` has been updated to use a persistent profile.
+No action needed - it's already fixed!
+
+### Step 3: Test It
+1. Run any of your Playwright tests
+2. After test completes, run: `monitor_temp_profiles.bat`
+3. Should show: "No temp-profile folders found! ✓"
+
+## 🎯 THE ROOT PROBLEM
+
+Playwright was creating a NEW browser profile for EVERY test run because your config didn't specify a persistent user data directory.
+
+## ✅ THE FIX
+
+Now all tests use ONE persistent profile: `playwright-browser-profile/`
+
+## 📊 BEFORE vs AFTER
+
+**BEFORE:**
+- 800+ temp-profile-* folders
+- 40-80GB wasted disk space
+- New folder created every test
+
+**AFTER:**
+- Only 1 playwright-browser-profile folder
+- ~100MB total
+- Reused for all tests
+
+## ⚠️ IMPORTANT
+
+The `playwright-browser-profile/` folder is NORMAL and GOOD!
+- This is your persistent browser profile
+- Don't delete it (unless you want a fresh browser state)
+- It's much smaller than having 800 temp folders
+
+## 🔍 IF PROBLEM RETURNS
+
+If new temp-profile-* folders appear after cleanup:
+1. Check Python files for manual `playwright.chromium.launch()` calls
+2. Update them to use: `launch(user_data_dir='./playwright-browser-profile')`
+
+========================================
+Need help? Check TEMP_PROFILE_FIX_README.txt
+========================================

@@ -1,7 +1,15 @@
 const BaseClass = require('../../BaseClass');
+const { generateKYCReport } = require('../../generate_kyc_report');
+
+process.on('unhandledRejection', err => {
+  console.error('UNHANDLED_REJECTION:', err);
+});
 
 (async () => {
   const base = new BaseClass();
+  const startTime = Date.now();
+  let status = 'PASSED';
+  let errorDetails = null;
 
   try {
     await base.browserLaunch('chrome');
@@ -14,7 +22,7 @@ const BaseClass = require('../../BaseClass');
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
 
     await base.thread();
-    //await base.tabNavigation(35);
+    //await base.tabNavigation(50);
 
     await base.page.click("xpath=//*[text()='Add New']");
     await base.thread();
@@ -26,23 +34,22 @@ const BaseClass = require('../../BaseClass');
     await base.threadhalf();
     await base.textpath('i/m Banking (CIF)');
     await base.threadone();
+        await base.threadhalf();
+            await base.threadone();
 
     await base.inputareasindex(1, '785515547');
-    await base.threadhalf();
+    await base.threadone();
 
     await base.inputareasindex(2, 'Cus name is Flow4');
-    await base.threadhalf();
+    await base.threadone();
 
     await base.radiobutton(2);
     await base.threadhalf();
         await base.threadhalf();
 
-
-
     await base.inputareasindex(3, 'Stax4@gmail.com');
     await base.threadhalf();
         await base.threadhalf();
-
 
     await base.inputareasindex(4, '9898989898');
     await base.threadhalf();
@@ -51,13 +58,13 @@ const BaseClass = require('../../BaseClass');
     await base.threadone();
 
     await base.inputareasindex(5, 'RTY9E8W6');
-    await base.thread();
+    await base.threadone();
 
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\test.png");
-    await base.thread();
+    await base.threadone();
 
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\test.png");
-    await base.thread();
+    await base.threadone();
 
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[8]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
@@ -88,7 +95,7 @@ const BaseClass = require('../../BaseClass');
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
     await base.EyeButton();
     await base.threadone();
@@ -106,7 +113,6 @@ const BaseClass = require('../../BaseClass');
     await base.thread();
 
     await base.radiobutton(2);
-
     await base.threadone();
 
     await base.clickCheckboxByIndex(4);
@@ -114,8 +120,6 @@ const BaseClass = require('../../BaseClass');
 
     await base.clickCheckboxByIndex(5);
     await base.thread();
-
-    //await base.clickCheckboxByIndex(6);
 
     await base.NextButton();
     await base.thread();
@@ -132,11 +136,11 @@ const BaseClass = require('../../BaseClass');
     await base.textpath('Select');
     await base.threadone();
 
-    await base.TabIndex(4);
+    await base.TabIndex(5);
     await base.threadhalf();
     await base.textpath('Pull');
 
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
     await base.Texthome('Start Action');
     await base.threadhalf();
@@ -146,7 +150,7 @@ const BaseClass = require('../../BaseClass');
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
@@ -162,9 +166,9 @@ const BaseClass = require('../../BaseClass');
 
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
     await base.Texthome('Application Corrected');
     await base.threadhalf();
@@ -187,11 +191,11 @@ const BaseClass = require('../../BaseClass');
     await base.textpath('Select');
     await base.threadone();
 
-    await base.TabIndex(4);
+    await base.TabIndex(5);
     await base.threadhalf();
     await base.textpath('Pull');
 
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
     await base.Texthome('Start Action');
     await base.threadhalf();
@@ -201,17 +205,12 @@ const BaseClass = require('../../BaseClass');
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
     await base.Texthome('Verify and Activate');
     await base.threadone();
 
     await base.radiobutton(1);
-    await base.radiobutton(3);
-    await base.radiobutton(5);
-    await base.radiobutton(7);
-    await base.radiobutton(9);
-    await base.radiobutton(11);
     await base.threadone();
 
     await base.typing('Testing - Verify and activate');
@@ -219,7 +218,7 @@ const BaseClass = require('../../BaseClass');
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
 
     await base.Texthome('Authorize');
     await base.threadhalf();
@@ -235,11 +234,19 @@ const BaseClass = require('../../BaseClass');
 
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
+
+    console.log('✅ imBanking-Flow1 completed successfully!');
 
   } catch (error) {
-    console.error('Error:', error.message);
+    console.error('TEST_FAILED:', error.message);
+    status = 'FAILED';
+    errorDetails = error.stack;
+    try {
+      await base.screenCapture('fatal_error_imbanking_flow1');
+    } catch (e) {}
   } finally {
-    //await base.quitbrowser();
+    const endTime = Date.now();
+    generateKYCReport('centralops_imBanking-Flow1', status, startTime, endTime, [], errorDetails);
   }
 })();

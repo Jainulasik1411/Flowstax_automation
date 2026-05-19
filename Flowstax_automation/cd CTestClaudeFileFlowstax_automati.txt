@@ -1,0 +1,69 @@
+cd C:\TestClaudeFile\Flowstax_automation
+
+KBZ Service Ops Tests (8 tests)
+
+npm run test:account-resumption2
+npm run test:account-close
+npm run test:phone-change
+npm run test:pin-device
+npm run test:pin-reset
+npm run test:unfreeze
+npm run test:phone-device
+npm run test:device-management
+npm run test:device-management-red-app
+
+
+
+CentralOps KYC Flows (4 tests)
+
+npm run test:centralops-kyc-flow1
+npm run test:centralops-kyc-flow2
+npm run test:centralops-kyc-flow3
+npm run test:centralops-kyc-flow4
+
+CentralOps Company KYC (6 tests)
+
+npm run test:centralops-companykyc-flow1
+npm run test:centralops-companykyc-flow2
+npm run test:centralops-companykyc-flow3
+npm run test:centralops-companykyc-flow4
+npm run test:centralops-companykyc-flow5
+npm run test:centralops-companykyc-flow6
+
+CentralOps Duplicate Phone Number (2 tests)
+
+npm run test:centralops-duplicatephone-flow1
+npm run test:centralops-duplicatephone-flow2
+
+IM Banking Tests (3 tests)
+
+npm run test:imbanking1
+npm run test:imbanking2
+npm run test:imbanking3
+
+npm run test:account-unlock-flow1
+npm run test:account-unlock-flow2
+
+
+
+NonPO Tests (2 tests)
+
+npm run test:nonpo-flow1
+npm run test:nonpo-flow2
+npm run test:nonpo-flow3
+npm run test:nonpo-flow4
+
+KYC-Verification-Service Tests (5 tests)
+
+npm run test:kyc-flow1
+npm run test:kyc-flow2
+npm run test:kyc-flow3
+npm run test:kyc-flow4
+npm run test:kyc-flow5
+
+
+
+https://medium.com/@codestax/how-to-test-chatgpt-outputs-automatically-using-claude-ai-browser-automation-guide-a12a929d95ae
+
+
+npm run test:nonpo-flow2 → Nonpoflow2.spec.js

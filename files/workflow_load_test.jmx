@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.5">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Workflow Load Test" enabled="true">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="BASE_URL" elementType="Argument">
+            <stringProp name="Argument.name">BASE_URL</stringProp>
+            <stringProp name="Argument.value">http://localhost:3000</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="NUM_RECORDS" elementType="Argument">
+            <stringProp name="Argument.name">NUM_RECORDS</stringProp>
+            <stringProp name="Argument.value">100</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="NUM_USERS" elementType="Argument">
+            <stringProp name="Argument.name">NUM_USERS</stringProp>
+            <stringProp name="Argument.value">10</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="RAMP_UP_TIME" elementType="Argument">
+            <stringProp name="Argument.name">RAMP_UP_TIME</stringProp>
+            <stringProp name="Argument.value">60</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <stringProp name="TestPlan.comments">Load test for workflow management system with multiple users performing different actions</stringProp>
+      <booleanProp name="TestPlan.functional_mode">false</booleanProp>
+      <booleanProp name="TestPlan.serialize_threadgroups">false</booleanProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <!-- Setup Thread Group - Creates shared data file -->
+      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="Setup - Initialize" enabled="true">
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <booleanProp name="LoopController.continue_forever">false</booleanProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <elementProp name="ThreadGroup.duration_validation" elementType="elementProp" name="ThreadGroup.duration_validation" elementType="ThreadGroupProperty">
+          <booleanProp name="ThreadGroup.duration_validation.enabled">false</booleanProp>
+        </elementProp>
+      </SetupThreadGroup>
+      <hashTree/>
+
+      <!-- Thread Group 1: Record Creation Users -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Record Creation Thread Group" enabled="true">
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <booleanProp name="LoopController.continue_forever">false</booleanProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">5</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">30</stringProp>
+        <elementProp name="ThreadGroup.duration_validation" elementType="elementProp" name="ThreadGroup.duration_validation" elementType="ThreadGroupProperty">
+          <booleanProp name="ThreadGroup.duration_validation.enabled">false</booleanProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.comments">Users creating records - calls addrecord API</stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Record Counter" enabled="true">
+          <stringProp name="CounterConfig.start">1</stringProp>
+          <stringProp name="CounterConfig.end">${NUM_RECORDS}</stringProp>
+          <stringProp name="CounterConfig.incr">1</stringProp>
+          <stringProp name="CounterConfig.name">RECORD_NUM</stringProp>
+          <stringProp name="CounterConfig.format"></stringProp>
+          <booleanProp name="CounterConfig.per_user">false</booleanProp>
+        </CounterConfig>
+        <hashTree/>
+
+        <HTTPSampler guiclass="HttpTestSampleGui" testclass="HTTPSampler" testname="ADD_RECORD - Create Record" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">${BASE_URL}</stringProp>
+          <stringProp name="HTTPSampler.port"></stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/api/addrecord</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <booleanProp name="HTTPSampler.follow_redirects">true</booleanProp>
+          <booleanProp name="HTTPSampler.auto_redirects">false</booleanProp>
+          <booleanProp name="HTTPSampler.use_keepalive">true</booleanProp>
+          <booleanProp name="HTTPSampler.DO_MULTIPART_POST">false</booleanProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="HTTPSampler.comments">Create a new record - Stage 1</stringProp>
+        </HTTPSampler>
+        <hashTree>
+          <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="Request Body" enabled="true">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="recordData" elementType="Argument">
+                <stringProp name="Argument.name">recordData</stringProp>
+                <stringProp name="Argument.value">{
+  "userId": "user_creator_${__threadNum}",
+  "source": "loadtest",
+  "recordName": "Record_${RECORD_NUM}",
+  "createdBy": "user_creator_${__threadNum}",
+  "timestamp": "${__time(,)}"
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </Arguments>
+          <hashTree/>
+
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set Request Body" enabled="true">
+            <stringProp name="codeType">groovy</stringProp>
+            <stringProp name="scriptFile"></stringProp>
+            <stringProp name="script">def recordData = """{
+  "userId": "user_creator_${vars.get('__threadNum')}",
+  "source": "loadtest",
+  "recordName": "Record_${vars.get('RECORD_NUM')}",
+  "createdBy": "user_creator_${vars.get('__threadNum')}",
+  "timestamp": "${System.currentTimeMillis()}"
+}"""
+sampler.getArguments().getArgument(0).setValue(recordData)</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <booleanProp name="scriptCompiled">false</booleanProp>
+            <booleanProp name="cacheKey">false</booleanProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Extract Record ID" enabled="true">
+            <stringProp name="codeType">groovy</stringProp>
+            <stringProp name="scriptFile"></stringProp>
+            <stringProp name="script">import groovy.json.JsonSlurper
+
+def response = prev.getResponseData()
+def json = new JsonSlurper().parseText(new String(response))
+
+// Store record data for use in next stages
+vars.put("LAST_RECORD_ID_" + vars.get('RECORD_NUM'), json._id)
+vars.put("LAST_RECORD_NUM_" + vars.get('RECORD_NUM'), json.recordID)
+
+log.info("Created record: ID=${json._id}, RecordNum=${json.recordID}")
+</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <booleanProp name="scriptCompiled">false</booleanProp>
+            <booleanProp name="cacheKey">false</booleanProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert Record Created" enabled="true">
+            <collectionProp name="Asserions">
+              <elementProp name="" elementType="ResponseAssertion">
+                <booleanProp name="Assertion.assume_success">false</booleanProp>
+                <intProp name="Assertion.test_type">6</intProp>
+                <stringProp name="Assertion.test_strings">_id|recordID</stringProp>
+                <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+                <booleanProp name="Assertion.test_children">true</booleanProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_type">6</stringProp>
+            <stringProp name="Assertion.scope">all</stringProp>
+            <stringProp name="Assertion.test_strings">_id|recordID</stringProp>
+            <stringProp name="Assertion.assume_success">false</stringProp>
+            <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+
+      <!-- Thread Group 2: Stage 2 Transition Users -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Stage 2 Transition Thread Group" enabled="true">
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <booleanProp name="LoopController.continue_forever">false</booleanProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">3</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">35</stringProp>
+        <elementProp name="ThreadGroup.duration_validation" elementType="elementProp" name="ThreadGroup.duration_validation" elementType="ThreadGroupProperty">
+          <booleanProp name="ThreadGroup.duration_validation.enabled">false</booleanProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.comments">Users moving records from Stage 1 to Stage 2</stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Stage 2 Record Counter" enabled="true">
+          <stringProp name="CounterConfig.start">1</stringProp>
+          <stringProp name="CounterConfig.end">${NUM_RECORDS}</stringProp>
+          <stringProp name="CounterConfig.incr">1</stringProp>
+          <stringProp name="CounterConfig.name">RECORD_NUM_S2</stringProp>
+          <stringProp name="CounterConfig.format"></stringProp>
+          <booleanProp name="CounterConfig.per_user">false</booleanProp>
+        </CounterConfig>
+        <hashTree/>
+
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Wait for Record Creation" enabled="true">
+          <stringProp name="ConstantTimer.delay">2000</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+
+        <HTTPSampler guiclass="HttpTestSampleGui" testclass="HTTPSampler" testname="CHANGE_STATUS - Move to Stage 2" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">${BASE_URL}</stringProp>
+          <stringProp name="HTTPSampler.port"></stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/api/chaneworkflowstatus</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <booleanProp name="HTTPSampler.follow_redirects">true</booleanProp>
+          <booleanProp name="HTTPSampler.auto_redirects">false</booleanProp>
+          <booleanProp name="HTTPSampler.use_keepalive">true</booleanProp>
+          <booleanProp name="HTTPSampler.DO_MULTIPART_POST">false</booleanProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="HTTPSampler.comments">Move record from Stage 1 to Stage 2 with action button 1</stringProp>
+        </HTTPSampler>
+        <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Build Stage 2 Request" enabled="true">
+            <stringProp name="codeType">groovy</stringProp>
+            <stringProp name="scriptFile"></stringProp>
+            <stringProp name="script">def recordNum = vars.get('RECORD_NUM_S2')
+def recordId = vars.get("LAST_RECORD_ID_" + recordNum)
+def recordNum_value = vars.get("LAST_RECORD_NUM_" + recordNum)
+
+def requestBody = """{
+  "_id": "${recordId}",
+  "recordID": "${recordNum_value}",
+  "stage": 2,
+  "actionButton": 1,
+  "userId": "user_reviewer_${vars.get('__threadNum')}",
+  "source": "loadtest",
+  "reviewedBy": "user_reviewer_${vars.get('__threadNum')}",
+  "comments": "Stage 2 review - Record ${recordNum}",
+  "timestamp": "${System.currentTimeMillis()}"
+}"""
+
+sampler.setPostBody(requestBody)
+sampler.setPostBodyRaw(true)</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <booleanProp name="scriptCompiled">false</booleanProp>
+            <booleanProp name="cacheKey">false</booleanProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert Stage 2 Transition Success" enabled="true">
+            <collectionProp name="Asserions">
+              <elementProp name="" elementType="ResponseAssertion">
+                <booleanProp name="Assertion.assume_success">false</booleanProp>
+                <intProp name="Assertion.test_type">1</intProp>
+                <stringProp name="Assertion.test_strings">200</stringProp>
+                <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+                <booleanProp name="Assertion.test_children">true</booleanProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_type">1</stringProp>
+            <stringProp name="Assertion.scope">all</stringProp>
+            <stringProp name="Assertion.test_strings">200</stringProp>
+            <stringProp name="Assertion.assume_success">false</stringProp>
+            <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+
+      <!-- Thread Group 3: Stage 3 Transition Users -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Stage 3 Transition Thread Group" enabled="true">
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <booleanProp name="LoopController.continue_forever">false</booleanProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">3</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">40</stringProp>
+        <elementProp name="ThreadGroup.duration_validation" elementType="elementProp" name="ThreadGroup.duration_validation" elementType="ThreadGroupProperty">
+          <booleanProp name="ThreadGroup.duration_validation.enabled">false</booleanProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.comments">Users moving records from Stage 2 to Stage 3</stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Stage 3 Record Counter" enabled="true">
+          <stringProp name="CounterConfig.start">1</stringProp>
+          <stringProp name="CounterConfig.end">${NUM_RECORDS}</stringProp>
+          <stringProp name="CounterConfig.incr">1</stringProp>
+          <stringProp name="CounterConfig.name">RECORD_NUM_S3</stringProp>
+          <stringProp name="CounterConfig.format"></stringProp>
+          <booleanProp name="CounterConfig.per_user">false</booleanProp>
+        </CounterConfig>
+        <hashTree/>
+
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Wait for Stage 2" enabled="true">
+          <stringProp name="ConstantTimer.delay">3000</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+
+        <HTTPSampler guiclass="HttpTestSampleGui" testclass="HTTPSampler" testname="CHANGE_STATUS - Move to Stage 3" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">${BASE_URL}</stringProp>
+          <stringProp name="HTTPSampler.port"></stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/api/chaneworkflowstatus</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <booleanProp name="HTTPSampler.follow_redirects">true</booleanProp>
+          <booleanProp name="HTTPSampler.auto_redirects">false</booleanProp>
+          <booleanProp name="HTTPSampler.use_keepalive">true</booleanProp>
+          <booleanProp name="HTTPSampler.DO_MULTIPART_POST">false</booleanProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="HTTPSampler.comments">Move record from Stage 2 to Stage 3 with action button 2</stringProp>
+        </HTTPSampler>
+        <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Build Stage 3 Request" enabled="true">
+            <stringProp name="codeType">groovy</stringProp>
+            <stringProp name="scriptFile"></stringProp>
+            <stringProp name="script">def recordNum = vars.get('RECORD_NUM_S3')
+def recordId = vars.get("LAST_RECORD_ID_" + recordNum)
+def recordNum_value = vars.get("LAST_RECORD_NUM_" + recordNum)
+
+def requestBody = """{
+  "_id": "${recordId}",
+  "recordID": "${recordNum_value}",
+  "stage": 3,
+  "actionButton": 2,
+  "userId": "user_approver_${vars.get('__threadNum')}",
+  "source": "loadtest",
+  "approvedBy": "user_approver_${vars.get('__threadNum')}",
+  "approvalNotes": "Stage 3 approval - Record ${recordNum}",
+  "timestamp": "${System.currentTimeMillis()}"
+}"""
+
+sampler.setPostBody(requestBody)
+sampler.setPostBodyRaw(true)</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <booleanProp name="scriptCompiled">false</booleanProp>
+            <booleanProp name="cacheKey">false</booleanProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert Stage 3 Transition Success" enabled="true">
+            <collectionProp name="Asserions">
+              <elementProp name="" elementType="ResponseAssertion">
+                <booleanProp name="Assertion.assume_success">false</booleanProp>
+                <intProp name="Assertion.test_type">1</intProp>
+                <stringProp name="Assertion.test_strings">200</stringProp>
+                <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+                <booleanProp name="Assertion.test_children">true</booleanProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_type">1</stringProp>
+            <stringProp name="Assertion.scope">all</stringProp>
+            <stringProp name="Assertion.test_strings">200</stringProp>
+            <stringProp name="Assertion.assume_success">false</stringProp>
+            <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+
+      <!-- Thread Group 4: Stage 4 Transition Users (Final Stage) -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Stage 4 Transition Thread Group" enabled="true">
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <booleanProp name="LoopController.continue_forever">false</booleanProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">3</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">45</stringProp>
+        <elementProp name="ThreadGroup.duration_validation" elementType="elementProp" name="ThreadGroup.duration_validation" elementType="ThreadGroupProperty">
+          <booleanProp name="ThreadGroup.duration_validation.enabled">false</booleanProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.comments">Users moving records from Stage 3 to Stage 4 (completion)</stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Stage 4 Record Counter" enabled="true">
+          <stringProp name="CounterConfig.start">1</stringProp>
+          <stringProp name="CounterConfig.end">${NUM_RECORDS}</stringProp>
+          <stringProp name="CounterConfig.incr">1</stringProp>
+          <stringProp name="CounterConfig.name">RECORD_NUM_S4</stringProp>
+          <stringProp name="CounterConfig.format"></stringProp>
+          <booleanProp name="CounterConfig.per_user">false</booleanProp>
+        </CounterConfig>
+        <hashTree/>
+
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Wait for Stage 3" enabled="true">
+          <stringProp name="ConstantTimer.delay">4000</stringProp>
+        </ConstantTimer>
+        <hashTree/>
+
+        <HTTPSampler guiclass="HttpTestSampleGui" testclass="HTTPSampler" testname="CHANGE_STATUS - Move to Stage 4" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">${BASE_URL}</stringProp>
+          <stringProp name="HTTPSampler.port"></stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/api/chaneworkflowstatus</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <booleanProp name="HTTPSampler.follow_redirects">true</booleanProp>
+          <booleanProp name="HTTPSampler.auto_redirects">false</booleanProp>
+          <booleanProp name="HTTPSampler.use_keepalive">true</booleanProp>
+          <booleanProp name="HTTPSampler.DO_MULTIPART_POST">false</booleanProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="HTTPSampler.comments">Move record from Stage 3 to Stage 4 (Final) with action button 2</stringProp>
+        </HTTPSampler>
+        <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Build Stage 4 Request" enabled="true">
+            <stringProp name="codeType">groovy</stringProp>
+            <stringProp name="scriptFile"></stringProp>
+            <stringProp name="script">def recordNum = vars.get('RECORD_NUM_S4')
+def recordId = vars.get("LAST_RECORD_ID_" + recordNum)
+def recordNum_value = vars.get("LAST_RECORD_NUM_" + recordNum)
+
+def requestBody = """{
+  "_id": "${recordId}",
+  "recordID": "${recordNum_value}",
+  "stage": 4,
+  "actionButton": 2,
+  "userId": "user_finalizer_${vars.get('__threadNum')}",
+  "source": "loadtest",
+  "finalizedBy": "user_finalizer_${vars.get('__threadNum')}",
+  "completionNotes": "Stage 4 completion - Record ${recordNum}",
+  "status": "COMPLETED",
+  "timestamp": "${System.currentTimeMillis()}"
+}"""
+
+sampler.setPostBody(requestBody)
+sampler.setPostBodyRaw(true)</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <booleanProp name="scriptCompiled">false</booleanProp>
+            <booleanProp name="cacheKey">false</booleanProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert Stage 4 Completion Success" enabled="true">
+            <collectionProp name="Asserions">
+              <elementProp name="" elementType="ResponseAssertion">
+                <booleanProp name="Assertion.assume_success">false</booleanProp>
+                <intProp name="Assertion.test_type">1</intProp>
+                <stringProp name="Assertion.test_strings">200</stringProp>
+                <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+                <booleanProp name="Assertion.test_children">true</booleanProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_type">1</stringProp>
+            <stringProp name="Assertion.scope">all</stringProp>
+            <stringProp name="Assertion.test_strings">200</stringProp>
+            <stringProp name="Assertion.assume_success">false</stringProp>
+            <booleanProp name="Assertion.test_null_main_sample">true</booleanProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+
+      <!-- Listeners for Results -->
+      <ResultCollector guiclass="TablePanel" testclass="ResultCollector" testname="View Results Table" enabled="true">
+        <elementProp name="ResultCollector.sample_listeners" elementType="elementProp" name="ResultCollector.sample_listeners" elementType="ResultCollectorProperty">
+          <booleanProp name="ResultCollector.sample_listeners">true</booleanProp>
+        </elementProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+
+      <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
+        <elementProp name="ResultCollector.sample_listeners" elementType="elementProp" name="ResultCollector.sample_listeners" elementType="ResultCollectorProperty">
+          <booleanProp name="ResultCollector.sample_listeners">true</booleanProp>
+        </elementProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+
+      <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
+        <elementProp name="ResultCollector.sample_listeners" elementType="elementProp" name="ResultCollector.sample_listeners" elementType="ResultCollectorProperty">
+          <booleanProp name="ResultCollector.sample_listeners">true</booleanProp>
+        </elementProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+
+      <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results" enabled="true">
+        <elementProp name="ResultCollector.sample_listeners" elementType="elementProp" name="ResultCollector.sample_listeners" elementType="ResultCollectorProperty">
+          <booleanProp name="ResultCollector.sample_listeners">true</booleanProp>
+        </elementProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

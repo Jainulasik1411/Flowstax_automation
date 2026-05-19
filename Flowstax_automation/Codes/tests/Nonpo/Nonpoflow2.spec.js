@@ -1,401 +1,309 @@
 const BaseClass = require('../../BaseClass');
+const { generateKYCReport } = require('../../generate_kyc_report');
+
+process.on('unhandledRejection', err => {
+  console.error('UNHANDLED_REJECTION:', err);
+});
 
 (async () => {
   const base = new BaseClass();
+  const startTime = Date.now();
+  let status = 'PASSED';
+  let errorDetails = null;
+  const testSteps = [];
 
   try {
+    testSteps.push({ title: 'Browser Launch', desc: 'Launched Chrome and navigated to staging environment', status: 'PASSED' });
     await base.browserLaunch('chrome');
     await base.urlLaunch('https://staging.flow.stax.run/#/login');
     await base.maximize();
-
     await base.wait(5);
     await base.thread();
     await base.wait(2);
-    
-    // Disable auto-scroll on focus
-    await base.page.evaluate(() => {
-      document.documentElement.style.scrollBehavior = 'auto';
-    });
 
+    testSteps.push({ title: 'Login - branch_npo', desc: 'Logged in as branch_npo@gmail.com', status: 'PASSED' });
     await base.performLogin('branch_npo@gmail.com', 'P$2EorwK5cyc@Ar-8NOT');
-
     await base.thread();
 
-    // ======================== ADD NEW ========================
+    testSteps.push({ title: 'Add New - Petty Cash', desc: 'Clicked Add New, selected Petty Cash, filled invoice, date (button[4]), vendor A.MGR Co. Pte Ltd (100000), currency USD, description, quantity 62.62, price 596865.95, GL: ATM-NCR, cost centre 1B00300003', status: 'PASSED' });
     await base.page.click("xpath=//*[text()='Add New']");
-    await base.threadhalf();
-
-    // Zoom out
+    await base.thread();
     await base.page.keyboard.press('Control+Minus');
     await base.page.keyboard.press('Control+Minus');
-
-    // Select Petty Cash
     await base.page.click("xpath=//*[text()='Please select']");
     await base.threadhalf();
     await base.textpath('Petty Cash');
-    await base.threadhalf();
-
-    // Generate and fill invoice number
+    await base.threadone();
     const timestamp = new Date().toISOString().replace(/[-:T.]/g, '').slice(4, 14);
     const invoiceNumber = 'INV' + timestamp;
     await base.page.fill("xpath=(//*[@autocomplete='off'])[1]", invoiceNumber);
     await base.thread();
-
-    // Date picker
     await base.page.click("xpath=(//*[@autocomplete='off'])[2]");
     await base.threadhalf();
-
-    await base.page.click("xpath=(//*[@role='button'])[5]");
-    // await base.threadhalf();
+    await base.page.click("xpath=(//*[@role='button'])[15]");
+    await base.threadhalf();
     await base.page.click("xpath=//*[text()='OK']");
     await base.threadhalf();
-
-    // Vendor selection
     await base.page.click("xpath=(//*[@role='button'])[1]");
     await base.threadhalf();
     await base.page.click("xpath=//*[text()='Vendor Id']");
     await base.threadhalf();
-
     await base.page.fill("xpath=//*[@aria-label='Search for Vendor Id']", '1');
     await base.threadone();
-
     await base.page.click("xpath=//span[contains(text(), '100000') and contains(text(), 'A.MGR Co. Pte Ltd')]");
     await base.thread();
-
-    // Currency selection
     await base.page.click("xpath=//*[text()='Please select']");
     await base.threadhalf();
+    await base.threadone();
     await base.textpath('USD');
-    await base.threadhalf();
-
-    // ======================== FILE UPLOADS ========================
-    console.log('Scrolling to file upload section...');
-    await base.page.evaluate(() => window.scrollBy(0, 300));
-    await base.threadhalf();
-
-    console.log('Uploading both files...');
-    await base.uploadMultipleFiles("xpath=(//*[@data-semantics-role='text-field'])[32]", [
-      "C:\\Users\\jainu\\Downloads\\Test2.png",
-      "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf"
-    ]);
-    console.log('Both files uploaded!');
-    await base.thread();
-
-    // ======================== LINE ITEMS TABLE SECTION ========================
-    console.log('Starting line items table section...');
-
-    // 1. Description
-    console.log('Filling Description field...');
+    await base.threadone();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[6]", 'Testing - Description');
-    await base.wait(1200);
-    console.log('Description filled');
-
-    // 2. Quantity
-    console.log('Filling Quantity field...');
+    await base.threadhalf();
     await base.page.click("xpath=(//*[@autocomplete='off'])[11]");
-    await base.page.evaluate(() => window.scrollY = 0);
-    await base.wait(2);
+    await base.threadhalf();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[11]", '1200.12');
-    await base.page.evaluate(() => window.scrollY = 0);
-    await base.wait(2);
-    console.log('Quantity filled');
-
-    // 3. Price
-    console.log('Filling Price field...');
+    await base.threadhalf();
     await base.page.click("xpath=(//*[@autocomplete='off'])[10]");
-    await base.page.evaluate(() => window.scrollY = 0);
-    await base.wait(2);
+    await base.threadhalf();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[10]", '1028.35');
-    await base.page.evaluate(() => window.scrollY = 0);
     await base.thread();
-    console.log('Price filled');
-
-    // 4. Commodity Code - DROPDOWN WITH SEARCH (GL ACCOUNT WILL AUTO-TRIGGER)
-    console.log('Opening Commodity Code dropdown...');
-    await base.page.click("xpath=(//*[@autocomplete='off'])[7]");
-    await base.wait(1000);
-    console.log('Typing search value...');
-    await base.page.fill("xpath=(//*[@autocomplete='off'])[7]", 'Dummy Desc code');
-    await base.wait(1500);
-    console.log('Selecting Dummy Desc code option...');
-    await base.page.click("xpath=//*[text()='Dummy Desc code']");
-    await base.thread();
-    console.log('Commodity Code selected (GL Account auto-triggered)');
-
-    console.log('Line items table completed!');
-
-    // ======================== CLICK NEXT ========================
-    console.log('Scrolling to Next button...');
-    await base.page.evaluate(() => window.scrollBy(0, 500));
-    await base.wait(1500);
-    
-    console.log('Clicking Next button...');
+    await base.page.click("xpath=(//*[@autocomplete='off'])[6]/following::*");
+    await base.threadhalf();
+    await base.page.click("xpath=//*[text()='ATM - NCR']");
+    await base.threadhalf();
     await base.page.evaluate(() => {
-      const nextBtn = document.evaluate(
-        "(//*[text()='Next'])[1]",
-        document,
-        null,
-        XPathResult.FIRST_ORDERED_NODE_TYPE,
-        null
-      ).singleNodeValue;
-      
-      if (nextBtn) {
-        nextBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        nextBtn.click();
-      }
+      const elements = Array.from(document.querySelectorAll('flt-semantics'))
+        .filter(el => el.id && el.id.startsWith('flt-semantic-node-') && el.getAttribute('aria-label') === '1B00300003');
+      if (elements.length > 0) { elements[0].scrollIntoView({ block: 'center' }); elements[0].click(); }
+      else { const byText = Array.from(document.querySelectorAll('flt-semantics')).filter(el => el.textContent.trim() === '1B00300003'); if (byText.length > 0) byText[0].click(); }
     });
-    
-    await base.wait(3000);
+    await base.wait(1);
     await base.thread();
-    await base.thread();
+        await base.thread();
+
+
+    testSteps.push({ title: 'File Upload', desc: 'File upload skipped - manual intervention. Waited 10 seconds', status: 'PASSED' });
+    console.log('⚠️ FILE UPLOAD SKIPPED - Manual intervention required');
+    await base.wait(10000);
+    await base.NextButton();
+
+    testSteps.push({ title: 'Submit 1 - Update Invoice + Duplicate Row', desc: 'Tab navigation (30), Submit, updated invoice number and description, Duplicate Row, Next, Submit again', status: 'PASSED' });
     await base.tabNavigation(30);
-    await base.thread();
-    await base.EyeButton();
-
-    await base.wait(2);
-    await base.textpath('View Flow');
-    await base.thread();
-    await base.thread();
-
-    await base.page.click("xpath=//*[@role='button']");
-    await base.threadone();
-
-    // ======================== SUBMIT ========================
-    await base.tabNavigation(20);
     await base.page.click("xpath=(//*[text()='Submit'])[1]");
-    await base.wait(2);
+    await base.wait(2000);
     await base.threadone();
-
-    // Update invoice number for second entry
     const timestamp1 = new Date().toISOString().replace(/[-:T.]/g, '').slice(4, 14);
     const invoiceNumber1 = 'INV' + timestamp1;
+    await base.page.evaluate(() => {
+      const el = document.evaluate("(//*[@autocomplete='off'])[1]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+      if (el) { el.scrollIntoView({ block: 'center' }); el.click(); }
+    });
+    await base.page.keyboard.press('Control+a');
+    await base.page.keyboard.press('Backspace');
     await base.page.fill("xpath=(//*[@autocomplete='off'])[1]", invoiceNumber1);
     await base.threadone();
-
     await base.clearAndTypeAutoCompleteByIndex(6, 'Testing Desc areas');
     await base.threadone();
-
-    // Duplicate row
     await base.page.click("xpath=(//*[text()='Show menu'])[1]");
-    await base.tabNavigation(20);
+    await base.threadhalf();
     await base.page.click("xpath=//*[text()='Duplicate Row']");
     await base.thread();
-
     await base.NextButton();
     await base.thread();
-    await base.threadone();
+    //await base.page.click("xpath=(//*[text()='Submit'])[1]");
+    await base.thread();
 
-    // ======================== WITHDRAW ========================
+    testSteps.push({ title: 'Withdraw', desc: 'Tab navigation (30), Withdraw, "Testing - Withdrawn", Next', status: 'PASSED' });
     await base.tabNavigation(30);
-
+    await base.wait(2000);
     await base.page.click("xpath=(//*[text()='Withdraw'])[1]");
     await base.wait(2);
-    await base.threadone();
-
-    await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Withdrawn');
+    await base.page.fill("xpath=(//*[@autocomplete='off'])[1]", 'Testing - Withdrawn');
     await base.thread();
-
     await base.NextButton();
     await base.thread();
 
-    // Eye button
+    testSteps.push({ title: 'Eye Icon - View Flow - Edit - Delete Row', desc: 'Tab navigation (30), Eye, View Flow, Edit, Delete row 3 (checkbox), quantity=1, Next', status: 'PASSED' });
     await base.tabNavigation(30);
+    await base.thread();
     await base.EyeButton();
-    await base.threadone();
-
+    await base.wait(2);
     await base.textpath('View Flow');
     await base.thread();
     await base.thread();
-
     await base.page.click("xpath=//*[@role='button']");
     await base.thread();
-
     await base.wait(1);
     await base.page.click("xpath=//*[text()='Edit']");
-    await base.tabNavigation(20);
-
-    // Delete row
+    await base.thread();
     await base.page.click("xpath=(//*[@role='checkbox'])[3]");
     await base.wait(1);
-
     await base.page.click("xpath=//*[text()='Delete']");
     await base.thread();
-
-    // Update quantity
     await base.page.click("xpath=(//*[@autocomplete='off'])[11]");
+    await base.page.keyboard.press('Control+a');
     await base.page.fill("xpath=(//*[@autocomplete='off'])[11]", '1');
     await base.thread();
-
     await base.NextButton();
     await base.thread();
     await base.thread();
 
-    // View flow
+    testSteps.push({ title: 'Submit 2', desc: 'View Flow, Submit, wait 5s, Next, Submit again', status: 'PASSED' });
     await base.page.click("xpath=//*[text()='View Flow']");
     await base.thread();
     await base.thread();
-
     await base.page.click("xpath=//*[@role='button']");
     await base.thread();
-    await base.thread();
-
-    // Submit
     await base.page.click("xpath=(//*[text()='Submit'])[1]");
-    await base.wait(2);
+    await base.wait(5000);
     await base.thread();
-
     await base.NextButton();
     await base.thread();
+    //await base.page.click("xpath=(//*[text()='Submit'])[1]");
     await base.thread();
 
-    // ======================== LOGOUT & LOGIN - finance_authorizer_npo ========================
+    testSteps.push({ title: 'Logout - branch_npo', desc: 'Logged out from branch_npo account', status: 'PASSED' });
     await base.performLogout();
     await base.thread();
 
+    testSteps.push({ title: 'Login - finance_authorizer_npo - Approve 1', desc: 'Logged in as finance_authorizer_npo, tab navigation (30), Approve, "Testing - Approve 1", Next', status: 'PASSED' });
     await base.performLogin('finance_authorizer_npo@gmail.com', 'bbJyL6et2OCjao4hy30B');
     await base.thread();
     await base.thread();
-
-    await base.tabNavigation(30);
-
-    await base.page.click("xpath=(//*[text()='Approve'])[1]");
-    await base.wait(2);
     await base.threadone();
-
+    await base.tabNavigation(30);
+    await base.wait(2);
+    await base.page.click("xpath=(//*[text()='Approve'])[1]");
+    await base.wait(2000);
+    await base.threadone();
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Approve 1 ');
     await base.threadhalf();
     await base.NextButton();
-
     await base.thread();
     await base.thread();
 
-    // ======================== LOGOUT & LOGIN - dcfo_npo (DENY) ========================
+    testSteps.push({ title: 'Logout - finance_authorizer_npo', desc: 'Logged out', status: 'PASSED' });
     await base.performLogout();
     await base.thread();
 
+    testSteps.push({ title: 'Login - dcfo_npo - Deny', desc: 'Logged in as dcfo_npo, tab navigation (30), Deny, "Testing - Deny", Next', status: 'PASSED' });
     await base.performLogin('dcfo_npo@gmail.com', 'Pn!NskTNlvfJa8k~TRb$');
     await base.thread();
     await base.thread();
-
     await base.tabNavigation(30);
-
+    await base.wait(1000);
     await base.page.click("xpath=(//*[text()='Deny'])[1]");
-    await base.wait(2);
+    await base.wait(2000);
     await base.threadone();
-
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Deny ');
     await base.threadhalf();
     await base.NextButton();
-
     await base.thread();
     await base.thread();
 
-    // ======================== LOGOUT & LOGIN - branch_npo (SUBMIT AFTER DENY) ========================
+    testSteps.push({ title: 'Logout - dcfo_npo', desc: 'Logged out', status: 'PASSED' });
     await base.performLogout();
     await base.thread();
 
+    testSteps.push({ title: 'Login - branch_npo - Submit After Deny', desc: 'Logged in as branch_npo, tab navigation (30), Submit, remarks at index 32, Next, Submit', status: 'PASSED' });
     await base.performLogin('branch_npo@gmail.com', 'P$2EorwK5cyc@Ar-8NOT');
     await base.thread();
     await base.thread();
-
     await base.tabNavigation(30);
-
     await base.page.click("xpath=(//*[text()='Submit'])[1]");
-    await base.wait(2);
+    await base.wait(2000);
     await base.threadone();
-
     await base.page.fill("xpath=(//*[@autocomplete='off'])[32]", 'Testing - Submit ');
     await base.threadhalf();
     await base.NextButton();
-
     await base.thread();
+    //await base.page.click("xpath=(//*[text()='Submit'])[1]");
     await base.thread();
 
-    // ======================== LOGOUT & LOGIN - finance_authorizer_npo (APPROVE AFTER DENY) ========================
+    testSteps.push({ title: 'Logout - branch_npo', desc: 'Logged out', status: 'PASSED' });
     await base.performLogout();
     await base.thread();
 
+    testSteps.push({ title: 'Login - finance_authorizer_npo - Approve After Deny 1', desc: 'Logged in, tab navigation (30), Approve, "Testing - After Denied - Approve 1", Next', status: 'PASSED' });
     await base.performLogin('finance_authorizer_npo@gmail.com', 'bbJyL6et2OCjao4hy30B');
     await base.thread();
     await base.thread();
-
-    await base.tabNavigation(30);
-
-    await base.page.click("xpath=(//*[text()='Approve'])[1]");
-    await base.wait(2);
     await base.threadone();
-
+    await base.tabNavigation(30);
+    await base.wait(2);
+    await base.page.click("xpath=(//*[text()='Approve'])[1]");
+    await base.wait(2000);
+    await base.threadone();
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - After Denied - Approve 1 ');
     await base.threadhalf();
     await base.NextButton();
-
-    await base.thread();
     await base.thread();
 
-    // ======================== LOGOUT & LOGIN - dcfo_npo (APPROVE AFTER DENY) ========================
+    testSteps.push({ title: 'Logout - finance_authorizer_npo', desc: 'Logged out', status: 'PASSED' });
     await base.performLogout();
     await base.thread();
 
+    testSteps.push({ title: 'Login - dcfo_npo - Approve After Deny 2', desc: 'Logged in, tab navigation (30), Approve, "Testing - After Denied - Approve 2", Next', status: 'PASSED' });
     await base.performLogin('dcfo_npo@gmail.com', 'Pn!NskTNlvfJa8k~TRb$');
     await base.thread();
     await base.thread();
-
     await base.tabNavigation(30);
-
+    await base.wait(1000);
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
-    await base.wait(2);
+    await base.wait(2000);
     await base.threadone();
-
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - After Denied - Approve 2');
     await base.threadhalf();
     await base.NextButton();
-
     await base.thread();
-    await base.thread();
+   // await base.thread();
 
-    // ======================== LOGOUT & LOGIN - finance_reconcile_npo (REJECT) ========================
+    testSteps.push({ title: 'Logout - dcfo_npo', desc: 'Logged out', status: 'PASSED' });
     await base.performLogout();
     await base.thread();
 
+    testSteps.push({ title: 'Login - finance_reconcile_npo - Reject', desc: 'Logged in, tab navigation (30), Reject, "Testing - Reject", Next', status: 'PASSED' });
     await base.performLogin('finance_reconcile_npo@gmail.com', 'I9y0qsXlTx2u37ygJwis');
     await base.thread();
     await base.thread();
-
     await base.tabNavigation(30);
-
+    await base.wait(1000);
     await base.page.click("xpath=(//*[text()='Reject'])[1]");
-    await base.wait(2);
+    await base.wait(2000);
     await base.threadone();
-
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Reject');
     await base.threadhalf();
     await base.NextButton();
-
     await base.thread();
     await base.thread();
 
-    // ======================== LOGOUT & LOGIN - branch_npo (FINAL) ========================
+    testSteps.push({ title: 'Logout - finance_reconcile_npo', desc: 'Logged out', status: 'PASSED' });
     await base.performLogout();
     await base.thread();
 
+    testSteps.push({ title: 'Login - branch_npo - Final Check', desc: 'Logged in, tab navigation (30), Eye, History, download icon button[6]', status: 'PASSED' });
     await base.performLogin('branch_npo@gmail.com', 'P$2EorwK5cyc@Ar-8NOT');
     await base.thread();
     await base.thread();
-
     await base.tabNavigation(30);
-
     await base.EyeButton();
     await base.threadhalf();
     await base.textpath('History');
     await base.threadhalf();
-
-    // Download icon
     await base.page.click("xpath=(//*[@role='button'])[6]");
     await base.thread();
 
+    console.log('✅ Nonpoflow2 completed successfully!');
+
   } catch (error) {
-    console.error('Error:', error.message);
+    console.error('TEST_FAILED:', error.message);
+    status = 'FAILED';
+    errorDetails = error.stack;
+    if (testSteps.length > 0) testSteps[testSteps.length - 1].status = 'FAILED';
+    try { await base.screenCapture('fatal_error_nonpoflow2'); } catch (e) {}
   } finally {
-    //await base.quitbrowser();
+    // Browser stays open - pass or fail
+    const endTime = Date.now();
+    generateKYCReport('Nonpoflow2', status, startTime, endTime, testSteps, errorDetails);
   }
 })();

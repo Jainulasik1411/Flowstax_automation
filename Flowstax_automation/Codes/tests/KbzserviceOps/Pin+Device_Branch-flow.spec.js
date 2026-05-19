@@ -1,17 +1,25 @@
 const BaseClass = require('../../BaseClass');
+const { generateKYCReport } = require('../../generate_kyc_report');
+
+process.on('unhandledRejection', err => {
+  console.error('UNHANDLED_REJECTION:', err);
+});
 
 (async () => {
   const base = new BaseClass();
+  const startTime = Date.now();
+  let status = 'PASSED';
+  let errorDetails = null;
+  const testSteps = [];
 
   try {
-    // Launch browser and navigate
+    testSteps.push({ title: 'Browser Launch', desc: 'Launched Chrome and navigated to staging environment', status: 'PASSED' });
     await base.browserLaunch('chrome');
     await base.urlLaunch('https://staging.flow.stax.run/#/login');
     await base.maximize();
-
     await base.thread();
 
-    // Login
+    testSteps.push({ title: 'Login - BranchTeam_KBZPay', desc: 'Logged in as BranchTeam_KBZPay@gmail.com, navigated to KBZPay Service Operations', status: 'PASSED' });
     await base.page.click("xpath=//*[@aria-label='Enter registered email']");
     await base.page.waitForTimeout(1000);
     await base.page.fill("xpath=//*[@aria-label='Enter registered email']", 'BranchTeam_KBZPay@gmail.com');
@@ -23,36 +31,23 @@ const BaseClass = require('../../BaseClass');
     await base.wait(100);
     await base.page.click("xpath=//*[text()='Login']");
     await base.page.waitForTimeout(2000);
-
-    // Select KBZPay Service Operations
     await base.page.click("xpath=//*[text()='KBZPay Service Operations']");
-     await base.thread();
+    await base.thread();
     await base.page.waitForTimeout(2000);
 
-    // Add New
+    testSteps.push({ title: 'Add New - Pin Reset Request + Device Change Request', desc: 'Clicked Add New, filled phone: 98765432, date, name, docs, Branch 6/BAPANA/Y, address, salary, NRC, reason, model', status: 'PASSED' });
     await base.clickAddNew();
     await base.threadhalf();
-
-    // Zoom out
     await base.page.keyboard.press('Control+Minus');
     await base.page.keyboard.press('Control+Minus');
     await base.threadhalf();
-
-    // Please Select
     await base.PleaseSelect();
     await base.page.waitForTimeout(1000);
-
-    // Scroll into view and click Pin Reset Request + Device Change Request
     await base.page.evaluate(() => {
       const element = Array.from(document.querySelectorAll('flt-semantics')).find(el => el.textContent.trim() === 'Pin Reset Request + Device Change Request');
-      if (element) {
-        element.scrollIntoView({ block: 'center' });
-        element.click();
-      }
+      if (element) { element.scrollIntoView({ block: 'center' }); element.click(); }
     });
     await base.page.waitForTimeout(1000);
-
-    // Fill form fields
     await base.inputareasindex(1, '98765432');
     await base.threadhalf();
     await base.page.click("xpath=(//*[@aria-label='YYYY-MM-DD'])[1]");
@@ -63,13 +58,10 @@ const BaseClass = require('../../BaseClass');
     await base.threadhalf();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
+        await base.threadone();
 
-    // Radio button
     await base.radiobutton(1);
-    await base.threadone();
     await base.thread();
-
-    // Click role buttons and select options
     await base.clickRoleButtonByIndex(3);
     await base.threadhalf();
     await base.textpath('6');
@@ -83,13 +75,11 @@ const BaseClass = require('../../BaseClass');
     await base.textpath('Y');
     await base.threadone();
 
-    // Continue filling fields
     await base.inputareasindex(5, '561255');
     await base.threadhalf();
-    await base.page.waitForTimeout(1000);
+
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
-    await base.threadone();
-    await base.page.waitForTimeout(1000);
+    await base.threadhalf();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadhalf();
     await base.inputareasindex(8, '5/42,Canada ');
@@ -119,24 +109,18 @@ const BaseClass = require('../../BaseClass');
     await base.inputareasindex(19, 'MODEL965');
     await base.threadhalf();
     await base.inputareasindex(20, '9896865565');
-
-    // Next Button
     await base.NextButton();
     await base.thread();
 
-    // Tab navigation
+    testSteps.push({ title: 'Eye Icon - History - Edit - Assign to TSO', desc: 'Tab navigation, Eye, History, Edit: updated name/date/salary/phone, Next, Details, Back, Assign to TSO, Next', status: 'PASSED' });
     await base.tabNavigation(30);
     await base.tabNavigation(30);
-
-    // Eye Button, History, Edit
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
     await base.threadhalf();
     await base.EditButton();
     await base.threadone();
-
-    // Edit fields
     await base.clearAndTypeAutoCompleteByIndex(2, 'Flow 6 - Kbz ');
     await base.threadhalf();
     await base.clickAutoCompleteByIndex(3);
@@ -147,9 +131,6 @@ const BaseClass = require('../../BaseClass');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(11, '95656565');
     await base.threadhalf();
-    //await base.inputareasindex(18, '98765432');
-
-    // Next, History, Details, Back
     await base.NextButton();
     await base.threadone();
     await base.textpath('History');
@@ -158,11 +139,8 @@ const BaseClass = require('../../BaseClass');
     await base.threadone();
     await base.backbutton();
     await base.thread();
-
     await base.tabNavigation(30);
     await base.tabNavigation(20);
-
-    // Assign to TSO
     await base.Texthome('Assign to TSO');
     await base.threadhalf();
     await base.typing('Testing - Assign to Tso');
@@ -170,39 +148,32 @@ const BaseClass = require('../../BaseClass');
     await base.NextButton();
     await base.thread();
 
-    // Logout and login as TSO
+    testSteps.push({ title: 'Logout - BranchTeam', desc: 'Logged out from BranchTeam account', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
+
+    testSteps.push({ title: 'Login - TSO_KBZPay - Resolve', desc: 'Logged in as TSO, selected queue, pulled, tab navigation, Resolve with remarks, Next', status: 'PASSED' });
     await base.performLogin('TSO_KBZPay@gmail.com', 'i00TLMvg~OWa3wW@xCE7');
-
     await base.thread();
     await base.thread();
-
-    // Select and Pull
     await base.textpath('Select');
     await base.threadone();
-    
-    // Scroll and click the exact "Pin Reset Request + Device Change Request" option
     await base.page.evaluate(() => {
       const xpath = "(//*[contains(text(),'Pin Reset Request + Device Change Request')])[1]";
-      const element = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
-      if (element) element.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      const el = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
     await base.page.waitForTimeout(1000);
     await base.page.evaluate(() => {
       const xpath = "(//*[contains(text(),'Pin Reset Request + Device Change Request')])[1]";
-      const element = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
-      if (element) element.click();
+      const el = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+      if (el) el.click();
     });
     await base.threadhalf();
     await base.textpath('Pull');
     await base.threadone();
-
-    // Tab navigation
     await base.tabNavigation(30);
     await base.tabNavigation(20);
-
-    // Resolve
     await base.threadhalf();
     await base.Texthome('Resolve');
     await base.threadone();
@@ -210,28 +181,33 @@ const BaseClass = require('../../BaseClass');
     await base.NextButton();
     await base.thread();
 
-    // Logout and login as closeloopteam
+    testSteps.push({ title: 'Logout - TSO', desc: 'Logged out from TSO account', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
+
+    testSteps.push({ title: 'Login - closeloopteam - Close', desc: 'Logged in as closeloopteam, tab navigation, Close with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
-
     await base.thread();
-
     await base.tabNavigation(30);
     await base.tabNavigation(20);
-
-    // Close
     await base.Texthome('Close');
     await base.threadhalf();
     await base.typing('Testing - Close');
     await base.threadhalf();
     await base.NextButton();
-
     await base.page.pause();
 
+    console.log('✅ Pin+Device_Branch-flow completed successfully!');
+
   } catch (error) {
-    console.error('Error:', error.message);
+    console.error('TEST_FAILED:', error.message);
+    status = 'FAILED';
+    errorDetails = error.stack;
+    if (testSteps.length > 0) testSteps[testSteps.length - 1].status = 'FAILED';
+    try { await base.screenCapture('fatal_error_pin_device_branch_flow'); } catch (e) {}
   } finally {
-    //await base.quitbrowser();
+    // Browser stays open (pass or fail)
+    const endTime = Date.now();
+    generateKYCReport('kbz_Pin+Device_Branch-flow', status, startTime, endTime, testSteps, errorDetails);
   }
 })();
