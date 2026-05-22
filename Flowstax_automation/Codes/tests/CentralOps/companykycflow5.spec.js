@@ -45,7 +45,9 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     for (let i = 1; i <= 10; i++) { await base.clickCheckboxByIndex(i); await base.threadhalf(); }
     await base.threadhalf();
-    await base.inputareasindex(5, 'CODE98X');
+   // await base.inputareasindex(5, 'CODE98X');
+      await base.tabNavigation(5);
+
     await base.threadone();
         await base.threadhalf();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[8]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");

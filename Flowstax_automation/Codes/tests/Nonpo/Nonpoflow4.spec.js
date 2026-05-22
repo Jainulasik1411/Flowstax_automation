@@ -1,5 +1,5 @@
 const BaseClass = require('../../BaseClass');
-const { generateReport } = require('../../generate_report');
+const { generateKYCReport } = require('../../generate_kyc_report');
 
 process.on('unhandledRejection', err => {
   console.error('UNHANDLED_REJECTION:', err);
@@ -73,12 +73,16 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
 
     await base.page.click("xpath=(//*[@autocomplete='off'])[11]");
-    await base.threadhalf();
+    await base.threadone();
+        await base.threadone();
+
     await base.page.fill("xpath=(//*[@autocomplete='off'])[11]", '1200');
-    await base.threadhalf();
+    await base.threadone();
 
     await base.page.click("xpath=(//*[@autocomplete='off'])[10]");
-    await base.threadhalf();
+    await base.threadone();
+        await base.threadone();
+
     await base.page.fill("xpath=(//*[@autocomplete='off'])[10]", '1028.36');
     await base.thread();
 
@@ -87,47 +91,20 @@ process.on('unhandledRejection', err => {
     await base.page.click("xpath=//*[text()='ATM - NCR']");
     await base.threadhalf();
 
-    await base.page.evaluate(() => {
-      const elements = Array.from(document.querySelectorAll('flt-semantics'))
-        .filter(el => el.id && el.id.startsWith('flt-semantic-node-') && el.getAttribute('aria-label') === '1B00300003');
-      if (elements.length > 0) {
-        elements[0].scrollIntoView({ block: 'center' });
-        elements[0].click();
-      } else {
-        const byText = Array.from(document.querySelectorAll('flt-semantics'))
-          .filter(el => el.textContent.trim() === '1B00300003');
-        if (byText.length > 0) byText[0].click();
-      }
-    });
-    await base.wait(1);
-    await base.thread();
+        await base.threadhalf();
 
-    await base.page.evaluate(() => {
-      const el = document.evaluate(
-        "((//*[@autocomplete='off'])[11]/following::flt-semantics[@role='button'])[1]",
-        document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null
-      ).singleNodeValue;
-      if (el) { el.scrollIntoView({ block: 'center' }); el.click(); }
-    });
-    await base.thread();
+        await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\\Users\\jainu\\Downloads\\test.png");
 
-    await base.page.evaluate(() => {
-      const el = document.evaluate("//*[text()='The field is required']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
-      if (el) { el.scrollIntoView({ block: 'center' }); el.click(); }
-    });
-    await base.wait(1000);
-    await base.page.click("xpath=//*[text()='5']");
 
-    testSteps.push({ title: 'File Upload', desc: 'File upload skipped - manual intervention. Waited 10 seconds', status: 'PASSED' });
-    console.log('⚠️ FILE UPLOAD SKIPPED - Manual intervention required');
-    await base.wait(10000);
+                await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\\Users\\jainu\\Downloads\\test.png");
+
 
     await base.NextButton();
 
     testSteps.push({ title: 'Eye Icon - View Flow', desc: 'Tab navigation (30), clicked Eye icon, navigated to View Flow', status: 'PASSED' });
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.thread();
     await base.EyeButton();
 
@@ -161,7 +138,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Withdraw', desc: 'Tab navigation (30), clicked Withdraw, entered "Testing - Withdrawn", clicked Next', status: 'PASSED' });
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.wait(2000);
     await base.page.click("xpath=(//*[text()='Withdraw'])[1]");
     await base.thread();
@@ -225,7 +202,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
     await base.threadone();
     await base.threadone();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.wait(2);
 
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
@@ -245,7 +222,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('dcfo_npo@gmail.com', 'Pn!NskTNlvfJa8k~TRb$');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.wait(1000);
 
     await base.page.click("xpath=(//*[text()='Deny'])[1]");
@@ -265,7 +242,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('fuction_npo@gmail.com', 'JS2!fjq#v~$RiHb1OcV~');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
 
     await base.page.click("xpath=(//*[text()='Submit'])[1]");
     await base.wait(2000);
@@ -285,7 +262,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('finance_authorizer_npo@gmail.com', 'bbJyL6et2OCjao4hy30B');
     await base.thread();
         await base.threadone();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.wait(2);
 
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
@@ -304,7 +281,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('dcfo_npo@gmail.com', 'Pn!NskTNlvfJa8k~TRb$');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.wait(1000);
 
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
@@ -324,7 +301,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('finance_reconcile_npo@gmail.com', 'I9y0qsXlTx2u37ygJwis');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.wait(1000);
 
     await base.page.click("xpath=(//*[text()='Reject'])[1]");
@@ -343,7 +320,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('fuction_npo@gmail.com', 'JS2!fjq#v~$RiHb1OcV~');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.thread();
 
     await base.EyeButton();
@@ -370,6 +347,6 @@ process.on('unhandledRejection', err => {
     } catch (e) {}
   } finally {
     const endTime = Date.now();
-    generateReport('Nonpoflow4', status, startTime, endTime, testSteps, errorDetails);
+    generateKYCReport('Nonpoflow4', status, startTime, endTime, testSteps, errorDetails);
   }
 })();

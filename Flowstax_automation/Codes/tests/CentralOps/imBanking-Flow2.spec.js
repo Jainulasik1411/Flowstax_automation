@@ -29,6 +29,8 @@ process.on('unhandledRejection', err => {
     await base.textpath('i/m Banking (CIF)');
     await base.threadone();
         await base.threadhalf();
+                        await base.tabNavigation(6);
+
     await base.inputareasindex(1, '785512547');
     await base.threadhalf();
     await base.inputareasindex(2, 'Cus name is Flow5');

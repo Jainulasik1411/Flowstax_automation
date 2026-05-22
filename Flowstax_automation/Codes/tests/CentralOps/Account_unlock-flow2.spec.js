@@ -28,6 +28,8 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Account Unlock - Paygilant');
     await base.threadone();
+                await base.tabNavigation(5);
+
         await base.threadhalf();
     await base.inputareasindex(1, '002244556');
     await base.threadhalf();
@@ -35,6 +37,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
         await base.inputareasindex(3, 'LoginnameisAccountunlock');
     await base.threadhalf();
+    await base.tabNavigation(5);
         await base.radiobutton(1);
         await base.threadhalf();
         await base.inputareasindex(4, 'Test@gmail.com');

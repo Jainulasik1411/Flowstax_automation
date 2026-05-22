@@ -51,9 +51,12 @@ process.on('unhandledRejection', err => {
       await base.threadhalf();
     }
     await base.threadhalf();
-    await base.inputareasindex(5, 'CODE95X');
+
+        await base.tabNavigation(5);
+
+    //await base.inputareasindex(5, 'CODE95X');
     await base.threadone();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[5]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.thread();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[8]", "C:\\Users\\jainu\\Downloads\\test.png");
     await base.threadone();
@@ -217,6 +220,9 @@ process.on('unhandledRejection', err => {
     await base.tabNavigation(50);
     await base.Texthome('Complete');
     await base.threadhalf();
+    await base.radiobutton(1);
+        await base.threadhalf();
+
     await base.typing('Complete');
     await base.NextButton();
     await base.thread();

@@ -180,6 +180,8 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch User Logout', desc: 'Logged out from branch user account', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
+        await base.threadone();
+
 
     testSteps.push({ title: 'KYC1 Login — Pull Record', desc: 'Logged in as KYC1_COPS_Stag@gmail.com, selected KYC Update queue, pulled record into personal queue', status: 'PASSED' });
     await base.performLogin('KYC1_COPS_Stag@gmail.com', 'dZnZGgFV!kROcvmyDRaf');
@@ -278,6 +280,8 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch Logout', desc: 'Logged out from branch account', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
+        await base.threadone();
+
 
     testSteps.push({ title: 'KYC1 Re-login — Pull and Update', desc: 'Logged in as KYC1, pulled corrected record, clicked Update, entered remarks: Testing - Update, clicked Next', status: 'PASSED' });
     await base.performLogin('KYC1_COPS_Stag@gmail.com', 'dZnZGgFV!kROcvmyDRaf');

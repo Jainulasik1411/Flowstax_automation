@@ -43,9 +43,11 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.radiobutton(11);
     await base.threadhalf();
-    for (let i = 1; i <= 10; i++) { await base.clickCheckboxByIndex(i); await base.threadhalf(); }
+    for (let i = 1; i <= 9; i++) { await base.clickCheckboxByIndex(i); await base.threadhalf(); }
     await base.threadhalf();
-    await base.inputareasindex(5, 'CODE95X');
+     await base.tabNavigation(5);
+
+    //await base.inputareasindex(5, 'CODE95X');
     await base.threadone();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.thread();
@@ -184,6 +186,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Logout - KYC1', desc: 'Logged out', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
+    await base.wait(2000);
 
     testSteps.push({ title: 'KYC2 Re-login - Rework Completed', desc: 'Logged in as KYC2, tab navigation (50), Rework Completed, Next', status: 'PASSED' });
     await base.performLogin('KYC2_COPS_Stag@gmail.com', 'EDaFiUnEMTN#~g96vovH');

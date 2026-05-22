@@ -96,9 +96,8 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit - Escalate', desc: 'Tab navigation, Eye, History, Edit: updated date and phone, Next, Escalate with remarks', status: 'PASSED' });
-    await base.tabNavigation(30);
-        await base.tabNavigation(30);
-
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -131,9 +130,8 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - closeloopteam - Mark for Correction', desc: 'Logged in, tab navigation, Mark for Correction with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(30);
-        await base.tabNavigation(30);
-
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Mark for Correction');
     await base.threadone();
     await base.typing('Testing - mark for correction');
@@ -147,9 +145,8 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - BranchTeam - Application Corrected', desc: 'Logged in, tab navigation, Application Corrected: updated phone/name/guarantor, remarks, Next', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(30);
-        await base.tabNavigation(30);
-
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Application Corrected');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(1, '98785566');
@@ -171,9 +168,8 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - closeloopteam - Reopen', desc: 'Logged in, tab navigation, three dot, Reopen with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(30);
-        await base.tabNavigation(30);
-
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.threedot2();
     await base.threadhalf();
     await base.Texthome('Reopen');
@@ -189,9 +185,8 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - BranchTeam - Escalate', desc: 'Logged in, tab navigation, Escalate with remarks, Next', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(30);
-        await base.tabNavigation(30);
-
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Escalate');
     await base.threadhalf();
     await base.typing('Testing - Escalate');
@@ -205,9 +200,8 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - closeloopteam - Close', desc: 'Logged in, tab navigation, Close with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(30);
-        await base.tabNavigation(30);
-
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Close');
     await base.threadhalf();
     await base.typing('Testing - close');

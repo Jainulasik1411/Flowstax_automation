@@ -126,7 +126,7 @@ await base.inputareasindex(5, timestamp);
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit', desc: 'Tab navigation, Eye, History, Edit: updated name, date, salary, phone', status: 'PASSED' });
-    await base.tabNavigation(40);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -153,7 +153,7 @@ await base.inputareasindex(5, timestamp);
     await base.threadone();
     await base.backbutton();
     await base.thread();
-    await base.tabNavigation(40);
+    await base.tabNavigation(50);
     await base.threadhalf();
     await base.threadhalf();
 
@@ -183,7 +183,7 @@ await base.inputareasindex(5, timestamp);
     await base.threadhalf();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(40);
+    await base.tabNavigation(50);
     await base.threedott2();
     await base.threadhalf();
     await base.Texthome('Deny');
@@ -199,7 +199,7 @@ await base.inputareasindex(5, timestamp);
     testSteps.push({ title: 'Login - BranchTeam - Final Check', desc: 'Logged in as BranchTeam, tab navigation to verify final state', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(40);
+    await base.tabNavigation(50);
 
     console.log('✅ Account-Close-flow completed successfully!');
 

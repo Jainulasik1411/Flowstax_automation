@@ -33,6 +33,9 @@ process.on('unhandledRejection', err => {
     await base.performLogin('kbzpaycenter_sr@gmail.com', '4vI$kVgf6hFwdyG2qnXR');
     await base.thread();
     await base.wait(2);
+        await base.thread();
+        await base.thread();
+
 
     testSteps.push({ title: 'Add New - Fill KYC Form', desc: 'Clicked Add New, EA Onboarding, phone: 95646512, Approval Delay, Branch 5/DAHANA/T, house: 65655, uploaded all 9 docs, Non HNI selected', status: 'PASSED' });
     await base.page.click("xpath=//*[text()='Add New']");
@@ -141,10 +144,10 @@ process.on('unhandledRejection', err => {
     await base.tabNavigation(35);
     await base.Texthome('Resolved');
     await base.threadone();
-    await base.PleaseSelect();
-    await base.threadone();
-    await base.textpath('Resubmitted');
-    await base.threadone();
+    // await base.PleaseSelect();
+    // await base.threadone();
+    // await base.textpath('Resubmitted');
+    // await base.threadone();
     await base.inputareasindex(2, 'testing - Resolved');
     await base.threadhalf();
     await base.NextButton();

@@ -74,7 +74,9 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Y');
     await base.threadone();
-    await base.inputareasindex(5, '561255');
+const uniqueValue = `561255_${Date.now()}`;
+
+await base.inputareasindex(5, uniqueValue);
     await base.threadhalf();
     await base.page.waitForTimeout(2000);
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
@@ -117,8 +119,8 @@ process.on('unhandledRejection', err => {
     await base.threadone();
 
     testSteps.push({ title: 'Eye Icon - History - Edit - Assign to TSO', desc: 'Tab navigation, Eye, History, Edit: updated name/date/salary/phone, Next, Details, Back, Assign to TSO: radio buttons 1/3/5, Next', status: 'PASSED' });
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -144,8 +146,8 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.backbutton();
     await base.threadone();
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Assign to TSO');
     await base.threadhalf();
     await base.radiobutton(1);
@@ -169,8 +171,8 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.threedott2();
     await base.threadhalf();
     await base.Texthome('Deny');
@@ -185,8 +187,8 @@ process.on('unhandledRejection', err => {
 
     testSteps.push({ title: 'Login - BranchTeam - Final Check', desc: 'Logged in as BranchTeam, tab navigation to verify final state', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.page.pause();
 
     console.log('✅ Unfreeze_Branch-flow completed successfully!');

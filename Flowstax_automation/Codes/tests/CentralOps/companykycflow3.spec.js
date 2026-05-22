@@ -47,7 +47,9 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     for (let i = 1; i <= 10; i++) { await base.clickCheckboxByIndex(i); await base.threadhalf(); }
     await base.threadhalf();
-    await base.inputareasindex(5, 'CODE95X');
+   // await base.inputareasindex(5, 'CODE95X');
+
+   await base.tabNavigation(5);
     await base.threadone();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadhalf();
@@ -67,6 +69,8 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Submit Form - View and Edit', desc: 'Clicked Next, tab navigation (50), Eye, History, Edit: phone 99999990, toggle checkboxes 3,5,11, Next, History', status: 'PASSED' });
     await base.NextButton();
             await base.threadone();
+                        await base.threadone();
+
     await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();

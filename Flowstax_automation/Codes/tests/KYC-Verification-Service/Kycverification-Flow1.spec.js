@@ -29,6 +29,10 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_sr@gmail.com', 'HybjyJcjHWAYtgTvXbe!');
 
     await base.thread();
+    await base.thread();
+        await base.thread();
+
+
     await base.wait(2);
 
     testSteps.push({ title: 'Click Add New', desc: 'Clicked Add New button to create new KYC request', status: 'PASSED' });
@@ -209,6 +213,8 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.NextButton();
     await base.thread();
+        await base.threadhalf();
+
 
     testSteps.push({ title: 'Branch Final Logout', desc: 'Logged out from branch account', status: 'PASSED' });
     await base.performLogout();

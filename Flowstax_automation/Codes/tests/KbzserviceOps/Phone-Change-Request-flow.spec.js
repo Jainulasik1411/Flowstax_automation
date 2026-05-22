@@ -87,7 +87,7 @@ await base.inputareasindex(5, uniqueValue);    await base.thread();
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit - Assign to TSO', desc: 'Tab navigation, Eye, History, Edit: updated phone/name/doc/currency/balance, Next, Assign to TSO: radio buttons 1/3/5, remarks, Next', status: 'PASSED' });
-    await base.tabNavigation(40);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -145,7 +145,7 @@ await base.inputareasindex(5, uniqueValue);    await base.thread();
     await base.threadone();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
     await base.Texthome('Marked for Correction');
     await base.threadone();
     await base.typing('Testing - Mark for correction');
@@ -160,7 +160,7 @@ await base.inputareasindex(5, uniqueValue);    await base.thread();
     testSteps.push({ title: 'Login - BranchTeam - Application Corrected', desc: 'Logged in, tab navigation, Application Corrected: updated NRC, doc, phone, balance, Next', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
     await base.Texthome('Application Corrected');
     await base.threadhalf();
 const timestamp = Date.now().toString().slice(-6);
@@ -178,8 +178,6 @@ await base.clearAndTypeAutoCompleteByIndex(5, timestamp);
     await base.threadone();
         await base.threadone();
 
-
-
     testSteps.push({ title: 'Logout - BranchTeam', desc: 'Logged out from BranchTeam account', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
@@ -188,7 +186,7 @@ await base.clearAndTypeAutoCompleteByIndex(5, timestamp);
     await base.performLogin('TSO_KBZPay@gmail.com', 'i00TLMvg~OWa3wW@xCE7');
     await base.thread();
     await base.threadone();
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
         await base.threadone();
 
     await base.threedott2();
@@ -207,7 +205,7 @@ await base.clearAndTypeAutoCompleteByIndex(5, timestamp);
     testSteps.push({ title: 'Login - closeloopteam - Update', desc: 'Logged in as closeloopteam, tab navigation, Update: uploaded doc, remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(35);
+    await base.tabNavigation(50);
     await base.Texthome('Update');
     await base.threadhalf();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[1]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
@@ -239,7 +237,7 @@ await base.clearAndTypeAutoCompleteByIndex(5, timestamp);
     await base.threadone();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(40);
+    await base.tabNavigation(50);
         await base.threadone();
 
     await base.Texthome('Resolve');
@@ -255,15 +253,13 @@ await base.clearAndTypeAutoCompleteByIndex(5, timestamp);
     testSteps.push({ title: 'Login - closeloopteam - Update', desc: 'Logged in as closeloopteam, tab navigation, Update: uploaded doc, remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(35);
-
-     await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Close');
     await base.threadhalf();
     await base.typing('Testing - Close');
     await base.NextButton();
     await base.thread();
-
 
     console.log('✅ Phone-Change-Request-flow completed successfully!');
 

@@ -1,0 +1,3 @@
+2026/05/21-16:56:28.329 493c Creating DB C:\TestClaudeFile\Flowstax_automation\temp-profile-1779362779453.4968\Default\IndexedDB\https_staging.flow.stax.run_0.indexeddb.leveldb since it was missing.
+2026/05/21-16:56:28.353 493c Reusing MANIFEST C:\TestClaudeFile\Flowstax_automation\temp-profile-1779362779453.4968\Default\IndexedDB\https_staging.flow.stax.run_0.indexeddb.leveldb/MANIFEST-000001
+2026/05/21-16:56:28.377 4cbc Manual compaction at level-0 from '\x00\x01\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x02\x00\x00\x00' @ 0 : 0; will stop at (end)

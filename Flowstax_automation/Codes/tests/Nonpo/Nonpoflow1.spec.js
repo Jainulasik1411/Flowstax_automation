@@ -58,37 +58,34 @@ process.on('unhandledRejection', err => {
     await base.textpath('USD');
     await base.threadone();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[6]", 'Testing - Description');
-    await base.threadhalf();
+    await base.threadone();
     await base.page.click("xpath=(//*[@autocomplete='off'])[11]");
-    await base.wait(2);
+    await base.threadone();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[11]", '62.62');
-    await base.wait(2);
+    await base.threadone();
     await base.page.click("xpath=(//*[@autocomplete='off'])[10]");
-    await base.wait(2);
+    await base.threadone();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[10]", '1000.95');
-    await base.thread();
+    await base.threadhalf();
     await base.page.click("xpath=(//*[@autocomplete='off'])[6]/following::*");
     await base.threadhalf();
     await base.page.click("xpath=//*[text()='ATM - NCR']");
     await base.wait(2);
-    await base.page.evaluate(() => {
-      const elements = Array.from(document.querySelectorAll('flt-semantics'))
-        .filter(el => el.id && el.id.startsWith('flt-semantic-node-') && el.getAttribute('aria-label') === '1B00300003');
-      if (elements.length > 0) { elements[0].scrollIntoView({ block: 'center' }); elements[0].click(); }
-      else { const byText = Array.from(document.querySelectorAll('flt-semantics')).filter(el => el.textContent.trim() === '1B00300003'); if (byText.length > 0) byText[0].click(); }
-    });
-    await base.wait(1);
+   
     await base.thread();
+
+                    await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\\Users\\jainu\\Downloads\\test.png");
+
 
     testSteps.push({ title: 'File Upload', desc: 'File upload skipped - manual intervention. Waited 10 seconds', status: 'PASSED' });
     console.log('⚠️ FILE UPLOAD SKIPPED - Manual intervention required');
-    await base.wait(10000);
+    await base.wait(1000);
     await base.NextButton();
 
-    testSteps.push({ title: 'Eye Icon - History - Edit - Duplicate & Add Row', desc: 'Tab navigation (30), Eye icon, History, Edit, Duplicate Row, Add Row (desc3, qty 262.89, price 65.5, GL: Dummy Desc code), Duplicate Row again, Next', status: 'PASSED' });
+    testSteps.push({ title: 'Eye Icon - History - Edit - Duplicate & Add Row', desc: 'Tab navigation (50), Eye icon, History, Edit, Duplicate Row, Add Row (desc3, qty 262.89, price 65.5, GL: Dummy Desc code), Duplicate Row again, Next', status: 'PASSED' });
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.thread();
     await base.EyeButton();
     await base.wait(2);
@@ -126,13 +123,13 @@ process.on('unhandledRejection', err => {
     await base.thread();
     await base.NextButton();
 
-    testSteps.push({ title: 'Back Button - Submit 1 - Duplicate Row - Submit 2', desc: 'Back button[4], tab navigation (30), Submit 1, Duplicate Row, Next, Submit 2', status: 'PASSED' });
+    testSteps.push({ title: 'Back Button - Submit 1 - Duplicate Row - Submit 2', desc: 'Back button[4], tab navigation (50), Submit 1, Duplicate Row, Next, Submit 2', status: 'PASSED' });
     await base.threadone();
     await base.wait(2);
     await base.page.click("xpath=(//*[@role='button'])[4]");
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.thread();
     await base.page.click("xpath=(//*[text()='Submit'])[1]");
     await base.threadhalf();
@@ -149,12 +146,12 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.thread();
 
-    testSteps.push({ title: 'Login - finance_authorizer_npo - Approve 1', desc: 'Logged in as finance_authorizer_npo, tab navigation (30), Approve, "Testing - Approve 1", Next', status: 'PASSED' });
+    testSteps.push({ title: 'Login - finance_authorizer_npo - Approve 1', desc: 'Logged in as finance_authorizer_npo, tab navigation (50), Approve, "Testing - Approve 1", Next', status: 'PASSED' });
     await base.performLogin('finance_authorizer_npo@gmail.com', 'bbJyL6et2OCjao4hy30B');
     await base.thread();
     await base.thread();
     await base.threadone();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     //await base.wait(2);
         await base.threadone();
 
@@ -163,6 +160,8 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Approve 1 ');
     await base.threadhalf();
+        await base.threadone();
+
     await base.NextButton();
     
     await base.thread();
@@ -172,11 +171,11 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.thread();
 
-    testSteps.push({ title: 'Login - dcfo_npo - Approve 2 (with Edit)', desc: 'Logged in as dcfo_npo, tab navigation (30), Eye, History, Edit, new invoice number, Next, Approve 2, Next', status: 'PASSED' });
+    testSteps.push({ title: 'Login - dcfo_npo - Approve 2 (with Edit)', desc: 'Logged in as dcfo_npo, tab navigation (50), Eye, History, Edit, new invoice number, Next, Approve 2, Next', status: 'PASSED' });
     await base.performLogin('dcfo_npo@gmail.com', 'Pn!NskTNlvfJa8k~TRb$');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -194,6 +193,8 @@ process.on('unhandledRejection', err => {
 
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Approve 2');
     await base.threadhalf();
+        await base.threadone();
+
     await base.NextButton();
     await base.thread();
     await base.thread();
@@ -202,11 +203,11 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.thread();
 
-    testSteps.push({ title: 'Login - cfo_npo - Approve 3 (View Flow + Download)', desc: 'Logged in as cfo_npo, tab navigation (30), Eye, View Flow, role button, Download button[6], Approve 3, Next', status: 'PASSED' });
+    testSteps.push({ title: 'Login - cfo_npo - Approve 3 (View Flow + Download)', desc: 'Logged in as cfo_npo, tab navigation (50), Eye, View Flow, role button, Download button[6], Approve 3, Next', status: 'PASSED' });
     await base.performLogin('cfo_npo@gmail.com', '9JnmmenusfeIqPebx~m~');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('View Flow');
@@ -220,6 +221,8 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.threadone();
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Approve 3');
+        await base.threadone();
+
     await base.threadhalf();
     await base.NextButton();
     await base.thread();
@@ -229,11 +232,11 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.thread();
 
-    testSteps.push({ title: 'Login - dceo_npo - Approve 4 (Edit type to Other Registered Vendors)', desc: 'Logged in as dceo_npo, tab navigation (30), Eye, History, Edit, changed type to Other Registered Vendors, Next, Approve 4, Next', status: 'PASSED' });
+    testSteps.push({ title: 'Login - dceo_npo - Approve 4 (Edit type to Other Registered Vendors)', desc: 'Logged in as dceo_npo, tab navigation (50), Eye, History, Edit, changed type to Other Registered Vendors, Next, Approve 4, Next', status: 'PASSED' });
     await base.performLogin('dceo_npo@gmail.com', 'I4xKC2BBKV@5syekUwx7');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -250,6 +253,8 @@ process.on('unhandledRejection', err => {
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
     await base.threadone();
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Approve 4');
+        await base.threadone();
+
     await base.threadhalf();
     await base.NextButton();
     await base.thread();
@@ -259,14 +264,18 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.thread();
 
-    testSteps.push({ title: 'Login - ceo_npo - Approve 5 + Submit', desc: 'Logged in as ceo_npo, tab navigation (30), Approve 5, Next, Submit', status: 'PASSED' });
+    testSteps.push({ title: 'Login - ceo_npo - Approve 5 + Submit', desc: 'Logged in as ceo_npo, tab navigation (50), Approve 5, Next, Submit', status: 'PASSED' });
     await base.performLogin('ceo_npo@gmail.com', 'lBwHwJLyQX7qW#!OO~1A');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
     await base.threadone();
+        await base.threadhalf();
+
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Approve 5');
+        await base.threadone();
+
     await base.threadhalf();
     await base.NextButton();
     await base.thread();
@@ -279,10 +288,10 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.thread();
 
-    testSteps.push({ title: 'Login - finance_reconcile_npo - Reconcile', desc: 'Logged in as finance_reconcile_npo, tab navigation (30), Eye, Reconcile, "Testing - Reconcile", Next', status: 'PASSED' });
+    testSteps.push({ title: 'Login - finance_reconcile_npo - Reconcile', desc: 'Logged in as finance_reconcile_npo, tab navigation (50), Eye, Reconcile, "Testing - Reconcile", Next', status: 'PASSED' });
     await base.performLogin('finance_reconcile_npo@gmail.com', 'I9y0qsXlTx2u37ygJwis');
     await base.thread();
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.wait(2);
     await base.thread();
@@ -290,6 +299,8 @@ process.on('unhandledRejection', err => {
     await base.page.evaluate(el => el.scrollIntoView(true), reconcileBtn);
     await base.page.locator("xpath=(//*[text()='Reconcile'])[1]").click();
     await base.wait(2000);
+        await base.threadone();
+
     await base.page.fill("xpath=(//*[@autocomplete='off'])[2]", 'Testing - Reconcile');
     await base.wait(1000);
     await base.page.click("xpath=//*[text()='Next']");

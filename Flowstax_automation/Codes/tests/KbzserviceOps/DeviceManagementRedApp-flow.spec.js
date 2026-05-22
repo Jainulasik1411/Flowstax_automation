@@ -94,14 +94,14 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit - Escalate', desc: 'Tab navigation, Eye, History, Edit: updated name/phone/IMEI, Next, Details, Back, Escalate with remarks, Next', status: 'PASSED' });
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
     await base.threadhalf();
-    await base.EditButton();  
-    await base.threadone();  
+    await base.EditButton();
+    await base.threadone();
     await base.clearAndTypeAutoCompleteByIndex(2, 'Flow 8 - Kbz ');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(1, '95656565');
@@ -121,8 +121,8 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.backbutton();
     await base.thread();
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Escalate');
     await base.threadhalf();
     await base.typing('Testing - Escalate');
@@ -138,8 +138,8 @@ process.on('unhandledRejection', err => {
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
     await base.thread();
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
     await base.Texthome('Close');
     await base.threadhalf();
     await base.typing('Testing - Close');
@@ -155,8 +155,8 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Login - BranchTeam - Final Check', desc: 'Logged in as BranchTeam, tab navigation to verify final state', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation(50);
+    await base.tabNavigation(50);
 
     console.log('✅ DeviceManagementRedApp-flow completed successfully!');
 

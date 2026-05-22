@@ -38,12 +38,15 @@ process.on('unhandledRejection', err => {
     await base.inputareasindex(2, 'Cus name is Flow5');
     await base.threadhalf();
     await base.radiobutton(3);
+        await base.tabNavigation(5);
+
     await base.threadone();
     await base.inputareasindex(3, 'Stax5@gmail.com');
     await base.threadhalf();
     await base.inputareasindex(4, '9898989898');
     await base.threadhalf();
     await base.radiobutton(5);
+
     await base.threadhalf();
         await base.threadhalf();
 

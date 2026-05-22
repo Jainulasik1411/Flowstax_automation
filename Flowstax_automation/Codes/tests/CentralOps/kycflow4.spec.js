@@ -88,10 +88,14 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.clearAndTypeAutoCompleteByIndex(1, '884415548');
     await base.threadone();
+        await base.tabNavigation(4);
+
     await base.radiobutton(1);
     await base.threadone();
     await base.radiobutton(4);
     await base.thread();
+        await base.tabNavigation(4);
+
     await base.clickRoleButtonByIndex(4);
     await base.threadhalf();
     await base.textpath('1');
@@ -104,8 +108,17 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('S');
     await base.threadhalf();
+        await base.threadhalf();
+
     await base.inputareasindex(5, '557863');
     await base.threadhalf();
+        await base.threadhalf();
+
+
+    await base.tabNavigation(4);
+
+        await base.threadhalf();
+
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");

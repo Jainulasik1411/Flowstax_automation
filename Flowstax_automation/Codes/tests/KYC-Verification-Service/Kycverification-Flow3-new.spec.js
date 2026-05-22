@@ -26,6 +26,8 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_sr@gmail.com', 'HybjyJcjHWAYtgTvXbe!');
     await base.thread();
     await base.wait(2);
+        await base.thread();
+
 
     testSteps.push({ title: 'Add New - Fill KYC Form', desc: 'Clicked Add New, selected EA Onboarding, filled phone: 95646512, service request: Approval Delay, Branch 5/DAHANA/T, house: 65655, uploaded all docs', status: 'PASSED' });
     await base.page.click("xpath=//*[text()='Add New']");

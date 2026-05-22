@@ -37,6 +37,9 @@ process.on('unhandledRejection', err => {
         await base.threadhalf();
             await base.threadone();
 
+                await base.tabNavigation(6);
+
+
     await base.inputareasindex(1, '785515547');
     await base.threadone();
 
