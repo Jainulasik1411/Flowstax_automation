@@ -69,7 +69,7 @@ process.on('unhandledRejection', err => {
             await base.threadone();
 
 
-   await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+   //await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
     await base.radiobutton(1);
     await base.threadone();
@@ -87,46 +87,53 @@ process.on('unhandledRejection', err => {
     await base.textpath('T');
     await base.threadone();
 const timestamp = Date.now().toString().slice(-6);
-await base.inputareasindex(5, timestamp);
+await base.inputareasindex(3, timestamp);
 // e.g., 493099
     await base.page.waitForTimeout(1000);
         await base.threadone();
 
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
     await base.page.waitForTimeout(1000);
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[5]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
-    await base.inputareasindex(8, '8/96,North America');
-    await base.threadone();
-    await base.inputareasindex(9, 'Danny');
-    await base.threadone();
-    await base.inputareasindex(10, '85000');
+
+        await base.inputareasindex(6, '95656565');
     await base.threadhalf();
-    await base.inputareasindex(11, '95656565');
+        await base.inputareasindex(7, 'No reason as of now');
+    await base.threadhalf();
+
+
+    await base.inputareasindex(9, '8/96,North America');
+    await base.threadone();
+    await base.inputareasindex(12, 'Danny');
+    await base.threadone();
+    await base.inputareasindex(11, '85000');
+    await base.threadhalf();
     await base.threadhalf();
     await base.threadone();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[12]", "C:\\Users\\jainu\\Downloads\\test.png");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[10]", "C:\\Users\\jainu\\Downloads\\test.png");
     await base.threadhalf();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[13]", "C:\\Users\\jainu\\Downloads\\test.png");
     await base.threadhalf();
-    await base.inputareasindex(14, 'COMPSD4SD554');
+        await base.uploadFile("xpath=(//*[@autocomplete='off'])[14]", "C:\\Users\\jainu\\Downloads\\test.png");
+
+    await base.inputareasindex(16, 'COMPSD4SD554');
     await base.threadhalf();
     await base.inputareasindex(15, 'NRCD9874');
     await base.threadhalf();
-    await base.clickAutoCompleteByIndex(16);
+    await base.clickAutoCompleteByIndex(17);
     await base.threadhalf();
     await base.textpath('OK');
     await base.threadhalf();
     await base.textpath('OK');
     await base.threadhalf();
-    await base.inputareasindex(19, 'No reason as of now');
     await base.threadhalf();
     await base.NextButton();
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit', desc: 'Tab navigation, Eye, History, Edit: updated name, date, salary, phone', status: 'PASSED' });
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -135,16 +142,20 @@ await base.inputareasindex(5, timestamp);
     await base.threadone();
     await base.clearAndTypeAutoCompleteByIndex(2, 'Flow 7 - Kbz ');
     await base.threadhalf();
-    await base.clickAutoCompleteByIndex(3);
+        await base.clearAndTypeAutoCompleteByIndex(6, '9786546556');
+    await base.threadhalf();
+
+     await base.clickAutoCompleteByIndex(8);
     await base.threadhalf();
     
     await base.DateclickOk(25);
     await base.threadone();
-    await base.clearAndTypeAutoCompleteByIndex(10, '50000');
+    await base.clearAndTypeAutoCompleteByIndex(11, '50000');
     await base.threadhalf();
-    await base.clearAndTypeAutoCompleteByIndex(11, '9786546556');
     await base.threadhalf();
-    await base.inputareasindex(18, '9956565555');
+    await base.inputareasindex(19, '9956565555');
+        await base.threadhalf();
+
     await base.NextButton();
     await base.threadone();
     await base.textpath('History');
@@ -153,7 +164,7 @@ await base.inputareasindex(5, timestamp);
     await base.threadone();
     await base.backbutton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.threadhalf();
     await base.threadhalf();
 
@@ -179,11 +190,11 @@ await base.inputareasindex(5, timestamp);
     await base.thread();
     await base.textpath('Select');
     await base.threadone();
-    await base.TabIndex(5);
+    await base.TabIndex(7);
     await base.threadhalf();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.threedott2();
     await base.threadhalf();
     await base.Texthome('Deny');
@@ -199,7 +210,7 @@ await base.inputareasindex(5, timestamp);
     testSteps.push({ title: 'Login - BranchTeam - Final Check', desc: 'Logged in as BranchTeam, tab navigation to verify final state', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     console.log('✅ Account-Close-flow completed successfully!');
 

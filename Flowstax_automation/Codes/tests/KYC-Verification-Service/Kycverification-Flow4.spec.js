@@ -100,14 +100,14 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Send to Checker', desc: 'Tab navigation (35), Eye, History, back, tab navigation, Send to Checker with remarks, Next', status: 'PASSED' });
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.thread();
     await base.History();
     await base.threadone();
     await base.backbutton();
     await base.threadone();
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Send to Checker');
     await base.threadone();
     await base.radiobutton(1);
@@ -124,7 +124,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Login - KBZPayCenter_checker1 - Send to KYC Officer', desc: 'Logged in as checker, tab navigation (35), Send to KYC Officer with remarks, Next', status: 'PASSED' });
     await base.performLogin('KBZPayCenter_checker1@gmail.com', 'w8O$cz~CI6hV7L-tc4SG');
     await base.thread();
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Send to KYC Officer');
     await base.threadhalf();
     await base.inputareasindex(1, 'Testing - Send to Kyc officer');
@@ -143,7 +143,7 @@ process.on('unhandledRejection', err => {
 
 
     await base.TabIndex(10);
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Resolved');
     await base.threadone();
     await base.PleaseSelect();

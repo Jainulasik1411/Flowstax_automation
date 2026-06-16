@@ -73,7 +73,7 @@ process.on('unhandledRejection', err => {
             await base.inputareasindex(11, 'Nikon95');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -96,7 +96,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('fmu1_cops@gmail.com', 'FPsvBbB6!!3Cfobbq$9E');
     await base.thread();
     await base.TabIndex(9);
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
     await base.typing('Testing - Mark for corr');
@@ -107,7 +107,7 @@ process.on('unhandledRejection', err => {
 
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Request for Closure');
     await base.threadhalf();
     await base.typing('Testing - Request for Closure');
@@ -119,7 +119,7 @@ process.on('unhandledRejection', err => {
 
     await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Close');
     await base.threadhalf();
     await base.typing('Testing - Close');
@@ -131,7 +131,7 @@ process.on('unhandledRejection', err => {
 
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     const [download] = await Promise.all([
       base.page.waitForEvent('download'),

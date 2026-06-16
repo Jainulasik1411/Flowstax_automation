@@ -37,6 +37,9 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.inputareasindex(2, 'Cus name is Flow4');
     await base.threadhalf();
+            await base.tabNavigation(4);
+    await base.threadhalf();
+
     await base.radiobutton(3);
     await base.threadhalf();
     await base.radiobutton(5);
@@ -77,7 +80,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Submit Form — Record Created', desc: 'Clicked Next to submit. Record created successfully', status: 'PASSED' });
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     testSteps.push({ title: 'View and Edit Record', desc: 'Clicked Eye, checked History, clicked Edit, updated phone, NRC: 557863', status: 'PASSED' });
     await base.EyeButton();
@@ -143,13 +146,13 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
     await base.typing('Testing - Mark for corr');
@@ -162,7 +165,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Admin Login — Reject', desc: 'Logged in as admin, clicked Reject, entered remarks: Testing - Reject, clicked Next', status: 'PASSED' });
     await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Reject');
     await base.threadhalf();
     await base.typing('Testing - Reject ');

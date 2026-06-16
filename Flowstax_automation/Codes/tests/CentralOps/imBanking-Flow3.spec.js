@@ -88,7 +88,7 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -114,7 +114,7 @@ process.on('unhandledRejection', err => {
 
     await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Cancel');
     await base.threadhalf();
     await base.typing('Testing - Cancel');

@@ -28,6 +28,7 @@ process.on('unhandledRejection', err => {
     await base.wait(2);
         await base.thread();
 
+    await base.threadone();
 
     testSteps.push({ title: 'Add New - Fill KYC Form', desc: 'Clicked Add New, selected EA Onboarding, filled phone: 95646512, service request: Approval Delay, Branch 5/DAHANA/T, house: 65655, uploaded all docs', status: 'PASSED' });
     await base.page.click("xpath=//*[text()='Add New']");
@@ -94,7 +95,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Back', desc: 'Tab navigation (35), Eye button, History tab, back button', status: 'PASSED' });
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.thread();
     await base.History();
@@ -112,7 +113,7 @@ process.on('unhandledRejection', err => {
         await base.thread();
 
     await base.TabIndex(10);
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.threedotkycverfi();
     await base.threadhalf();
     await base.Texthome('Denied');

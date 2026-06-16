@@ -58,7 +58,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Submit - View - Edit', desc: 'Clicked Next, tab navigation (50), Eye, History, Edit: toggle checkboxes 1,5,11, Next, History', status: 'PASSED' });
     await base.NextButton();
     await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
         await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -94,13 +94,13 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.threedott();
     await base.threadhalf();
     await base.Texthome('Escalate');
@@ -117,7 +117,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'SAO Login - Edit - Application Corrected', desc: 'Logged in as SAO, Eye, Edit: email Test@gmail.com, phone 99988899, Next, Application Corrected', status: 'PASSED' });
     await base.performLogin('SAO_COPS_Stag@gmail.com', '6xXoKo@se0GUqZQIeWwi');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadhalf();
     await base.EditButton();
@@ -141,7 +141,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'KYC2 Re-login - Mark for Correction', desc: 'Logged in as KYC2, tab navigation (50), Mark for Correction', status: 'PASSED' });
     await base.performLogin('KYC2_COPS_Stag@gmail.com', 'EDaFiUnEMTN#~g96vovH');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
     await base.typing('Testing - Mark for corr');
@@ -156,7 +156,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch Re-login - Application Corrected', desc: 'Logged in as branch, tab navigation (50), Application Corrected: company Flow5, radiobutton(2), Next', status: 'PASSED' });
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Application Corrected');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(3, 'Flow5');
@@ -183,7 +183,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Update');
     await base.threadhalf();
     await base.typing('Testing - Update');
@@ -205,7 +205,7 @@ process.on('unhandledRejection', err => {
     await base.TabIndex(6);
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Complete');
     await base.threadhalf();
     await base.typing('Testing - Complete');
@@ -220,7 +220,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch Final Login', desc: 'Logged in as branch for final verification, tab navigation (50)', status: 'PASSED' });
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     console.log('✅ companykycflow5 completed successfully!');
 

@@ -1,4 +1,4 @@
-const { chromium, firefox } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
@@ -53,6 +53,11 @@ class BaseClass {
       this.browser = await firefox.launch({ headless: false });
       const context = await this.browser.newContext({ viewport: null });
       this.page = await context.newPage();
+    } else if (browserType.toLowerCase() === 'webkit') {
+      this.browser = await webkit.launch({ headless: false });
+      const context = await this.browser.newContext({ viewport: null, acceptDownloads: false });
+      this.page = await context.newPage();
+      await this.page.setViewportSize({ width: 1920, height: 1080 });
     }
   }
 
@@ -511,6 +516,13 @@ class BaseClass {
       await this.page.waitForTimeout(150);
     }
   }
+
+  async tabNavigation1() {
+  for (let i = 0; i < 60; i++) {
+    await this.page.keyboard.press('Tab');
+    await this.page.waitForTimeout(120);
+  }
+}
 
   async EyeButton() {
     try {

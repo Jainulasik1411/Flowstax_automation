@@ -40,7 +40,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
     await base.page.click("xpath=(//*[@autocomplete='off'])[2]");
     await base.threadhalf();
-    await base.page.click("xpath=(//*[@role='button'])[13]");
+    await base.page.click("xpath=(//*[@role='button'])[3]");
     await base.threadhalf();
     await base.page.click("xpath=//*[text()='OK']");
     await base.threadhalf();
@@ -74,7 +74,7 @@ process.on('unhandledRejection', err => {
    
     await base.thread();
 
-                    await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\\Users\\jainu\\Downloads\\test.png");
+await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\\Users\\jainu\\Downloads\\test.png");
 
 
     testSteps.push({ title: 'File Upload', desc: 'File upload skipped - manual intervention. Waited 10 seconds', status: 'PASSED' });
@@ -120,6 +120,8 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.page.click("xpath=//*[text()='Duplicate Row']");
     await base.thread();
+
+    
     await base.thread();
     await base.NextButton();
 
@@ -137,6 +139,9 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.page.click("xpath=//*[text()='Duplicate Row']");
     await base.thread();
+    //                     await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[67]", "C:\\Users\\jainu\\Downloads\\test.png");
+    // await base.threadone();
+
     await base.NextButton();
     await base.thread();
     //await base.page.click("xpath=(//*[text()='Submit'])[1]");
@@ -185,6 +190,11 @@ process.on('unhandledRejection', err => {
     const editInvoiceNumber = 'INV' + Date.now().toString().slice(-7);
     await base.page.fill("xpath=(//*[@autocomplete='off'])[1]", editInvoiceNumber);
     await base.thread();
+
+    // await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\\Users\\jainu\\Downloads\\20MB_Test.png");
+
+    // await base.threadone();
+
     await base.NextButton();
     await base.thread();
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
@@ -221,6 +231,7 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.threadone();
     await base.page.fill("xpath=//*[@autocomplete='off']", 'Testing - Approve 3');
+        await base.threadone();
         await base.threadone();
 
     await base.threadhalf();

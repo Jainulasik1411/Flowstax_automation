@@ -101,14 +101,14 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Send to Checker', desc: 'Tab navigation (35), Eye, History, back, tab navigation, Send to Checker with remarks, Next', status: 'PASSED' });
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.thread();
     await base.History();
     await base.threadone();
     await base.backbutton();
     await base.threadone();
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Send to Checker');
     await base.threadone();
     await base.radiobutton(2);
@@ -125,7 +125,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Login - KBZPayCenter_checker1 - Send to KYC Officer', desc: 'Logged in as checker, tab navigation (35), Send to KYC Officer with remarks, Next', status: 'PASSED' });
     await base.performLogin('clustermgr1@gmail.com', 'g4-22t~zaco52DVuZfG7');
     await base.thread();
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Send to KYC Officer');
     await base.threadhalf();
     await base.inputareasindex(1, 'Testing - Send to Kyc officer');
@@ -141,7 +141,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('kycofficer_sr@gmail.com', 'DD5GK7Ki6W18NgYoQPA8');
     await base.thread();
     await base.TabIndex(10);
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Resolved');
     await base.threadone();
     // await base.PleaseSelect();

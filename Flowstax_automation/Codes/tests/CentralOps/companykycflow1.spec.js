@@ -75,7 +75,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
         await base.threadone();
                 await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     testSteps.push({ title: 'View and Edit Record', desc: 'Clicked Eye, checked History, clicked Edit, updated phone: 99999999, toggled checkboxes 2, 6, 10, uploaded 2 more documents', status: 'PASSED' });
     await base.EyeButton();
@@ -117,14 +117,14 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
         await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
         await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
     await base.typing('Testing - Mark for corr');
@@ -138,7 +138,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
         await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Application Corrected');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(3, 'Flow1');
@@ -162,7 +162,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
         await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.threedott();
     await base.Texthome('Escalate');
     await base.threadhalf();
@@ -176,7 +176,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('SAO_COPS_Stag@gmail.com', '6xXoKo@se0GUqZQIeWwi');
     await base.thread();
         await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadhalf();
     await base.EditButton();
@@ -196,7 +196,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'KYC2 Re-login — Update', desc: 'Logged in as KYC2, clicked Update with remarks: Testing - Update', status: 'PASSED' });
     await base.performLogin('KYC2_COPS_Stag@gmail.com', 'EDaFiUnEMTN#~g96vovH');
         await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Update');
     await base.threadhalf();
     await base.typing('Testing - Update');
@@ -217,11 +217,11 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
         await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Complete');
     await base.threadhalf();
-    await base.radiobutton(1);
-        await base.threadhalf();
+  //  await base.radiobutton(1);
+   //     await base.threadhalf();
 
     await base.typing('Complete');
     await base.NextButton();

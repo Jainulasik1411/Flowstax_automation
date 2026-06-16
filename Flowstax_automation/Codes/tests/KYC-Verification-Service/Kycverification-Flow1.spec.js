@@ -135,7 +135,7 @@ process.on('unhandledRejection', err => {
     }
 
     testSteps.push({ title: 'View & Verify', desc: 'Clicked Eye button to view submission, checked History tab', status: 'PASSED' });
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.thread();
     await base.textpath('History');
@@ -153,7 +153,7 @@ process.on('unhandledRejection', err => {
 
     testSteps.push({ title: 'Mark for Correction', desc: 'KYC Officer clicked "Mark for Correction" action', status: 'PASSED' });
     await base.TabIndex(10);
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
 
@@ -174,7 +174,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Open Edit Mode', desc: 'Clicked Eye button, viewed History, then clicked Edit button', status: 'PASSED' });
-    await base.tabNavigation(40);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.textpath('History');
     await base.threadone();
@@ -205,7 +205,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Resubmit Application', desc: 'Clicked "Resubmit" action and added resubmit remarks', status: 'PASSED' });
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Resubmit');
     await base.threadhalf();
     await base.threadone();
@@ -226,7 +226,7 @@ process.on('unhandledRejection', err => {
     await base.TabIndex(10);
 
     testSteps.push({ title: 'Resolve Application', desc: 'Clicked "Resolved" action and selected "Approved" status', status: 'PASSED' });
-    await base.tabNavigation(35);
+    await base.tabNavigation1();
     await base.Texthome('Resolved');
     await base.threadone();
     await base.PleaseSelect();

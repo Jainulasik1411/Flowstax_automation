@@ -98,7 +98,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.EyeButton();
     await base.threadone();
@@ -143,7 +143,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Start Action');
     await base.threadhalf();
@@ -153,7 +153,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
@@ -169,9 +169,7 @@ process.on('unhandledRejection', err => {
 
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
-
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Application Corrected');
     await base.threadhalf();
@@ -198,7 +196,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Start Action');
     await base.threadhalf();
@@ -208,7 +206,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Verify and Activate');
     await base.threadone();
@@ -221,7 +219,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Authorize');
     await base.threadhalf();
@@ -237,7 +235,7 @@ process.on('unhandledRejection', err => {
 
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     console.log('✅ imBanking-Flow1 completed successfully!');
 

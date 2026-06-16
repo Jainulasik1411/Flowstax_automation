@@ -82,7 +82,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.EyeButton();
     await base.threadone();
@@ -124,7 +124,7 @@ process.on('unhandledRejection', err => {
 
     await base.textpath('Pull');
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Start Action');
     await base.threadhalf();
@@ -133,7 +133,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
@@ -151,7 +151,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Application Corrected');
     await base.threadhalf();
@@ -181,7 +181,7 @@ process.on('unhandledRejection', err => {
 
     await base.textpath('Pull');
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Start Action');
     await base.threadhalf();
@@ -190,7 +190,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
@@ -207,7 +207,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Request for closure');
     await base.threadhalf();
@@ -224,7 +224,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Deny');
     await base.threadhalf();
@@ -240,7 +240,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Reopen');
     await base.threadhalf();
@@ -257,7 +257,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('CIF1_COPS_Stagi@gmail.com', 'kPI!~KsWwyh62TZD$ehN');
     await base.threadone();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
@@ -274,7 +274,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Request for closure');
     await base.threadhalf();
@@ -288,10 +288,10 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.threadone();
 
-    await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
+    await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$BYNZA1$2Zeyra');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Close Application');
     await base.threadhalf();

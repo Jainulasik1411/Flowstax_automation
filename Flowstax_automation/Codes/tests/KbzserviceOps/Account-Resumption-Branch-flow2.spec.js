@@ -60,7 +60,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.inputareasindex(2, 'Cus name is flow3');
     await base.threadhalf();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    //await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
     await base.radiobutton(1);
     await base.threadone();
@@ -77,27 +77,36 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('T');
     await base.threadone();
-await base.inputareasindex(5, Date.now().toString().slice(-6));   
+await base.inputareasindex(3, Date.now().toString().slice(-6));   
  await base.threadone();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.thread();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[5]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
-    await base.inputareasindex(8, '8/96,North America');
+    await base.inputareasindex(7, '8/96,North America');
     await base.threadone();
     await base.inputareasindex(9, 'Danny');
     await base.threadone();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[11]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+        await base.uploadFile("xpath=(//*[@autocomplete='off'])[8]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.threadone();
+
+    await base.inputareasindex(10, '95656560');
     await base.threadhalf();
+
     await base.inputareasindex(12, '95656565');
+    await base.threadhalf();
+
+        await base.uploadFile("xpath=(//*[@autocomplete='off'])[11]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+
     await base.inputareasindex(13, 'Personal issue');
     await base.thread();
+
+    
     await base.NextButton();
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit - Escalate', desc: 'Tab navigation, Eye, History, Edit: updated date and phone, Next, Escalate with remarks', status: 'PASSED' });
-    await base.tabNavigation(50);
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -105,7 +114,7 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     await base.EditButton();
     await base.threadone();
     await base.threadhalf();
-    await base.clickAutoCompleteByIndex(3);
+    await base.clickAutoCompleteByIndex(6);
     await base.threadhalf();
     await base.DateclickOk(3);
     await base.threadone();
@@ -130,8 +139,7 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - closeloopteam - Mark for Correction', desc: 'Logged in, tab navigation, Mark for Correction with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(50);
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadone();
     await base.typing('Testing - mark for correction');
@@ -145,8 +153,7 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - BranchTeam - Application Corrected', desc: 'Logged in, tab navigation, Application Corrected: updated phone/name/guarantor, remarks, Next', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(50);
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Application Corrected');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(1, '98785566');
@@ -168,8 +175,7 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - closeloopteam - Reopen', desc: 'Logged in, tab navigation, three dot, Reopen with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(50);
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.threedot2();
     await base.threadhalf();
     await base.Texthome('Reopen');
@@ -185,8 +191,7 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Login - BranchTeam - Escalate', desc: 'Logged in, tab navigation, Escalate with remarks, Next', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(50);
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Escalate');
     await base.threadhalf();
     await base.typing('Testing - Escalate');
@@ -221,4 +226,5 @@ await base.inputareasindex(5, Date.now().toString().slice(-6));
     const endTime = Date.now();
     generateKYCReport('kbz_Account-Resumption-Branch-flow2', status, startTime, endTime, testSteps, errorDetails);
   }
+    
 })();

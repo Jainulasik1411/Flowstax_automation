@@ -76,7 +76,7 @@ process.on('unhandledRejection', err => {
             await base.inputareasindex(11, 'Nikon95');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -95,17 +95,19 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.performLogout();
     await base.threadone();
+        await base.threadone();
+
 
     await base.performLogin('fmu1_cops@gmail.com', 'FPsvBbB6!!3Cfobbq$9E');
     await base.thread();
     await base.TabIndex(9);
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Update');
     await base.threadhalf();
     await base.typing('Testing - Update');
@@ -123,7 +125,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
         await base.textpath('Pull');
             await base.threadhalf();
-        await base.tabNavigation(50);
+        await base.tabNavigation1();
     await base.textpath('Unlock User');
             await base.threadhalf();
         await base.typing('Testing - Unloack user');
@@ -135,7 +137,7 @@ process.on('unhandledRejection', err => {
 
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     console.log('✅ Account-Flow1 completed successfully!');
 

@@ -1,0 +1,13 @@
+{
+  "name": "claude-bug-bot",
+  "version": "1.0.0",
+  "description": "AI-powered Bug Logger for CodeStax using Claude + Playwright",
+  "main": "bugbot.js",
+  "scripts": {
+    "start": "node bugbot.js"
+  },
+  "dependencies": {
+    "playwright": "^1.44.0",
+    "node-fetch": "^2.7.0"
+  }
+}

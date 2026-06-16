@@ -133,7 +133,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     testSteps.push({ title: 'View Record — Check History', desc: 'Clicked Eye button, verified History tab shows creation entry', status: 'PASSED' });
     await base.EyeButton();
@@ -199,7 +199,7 @@ process.on('unhandledRejection', err => {
 
     await base.textpath('Pull');
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     testSteps.push({ title: 'Start Action', desc: 'Clicked Start Action, entered remarks: Testing - Start action, clicked Next', status: 'PASSED' });
     await base.Texthome('Start Action');
@@ -210,7 +210,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     testSteps.push({ title: 'Mark for Correction', desc: 'Clicked Mark for Correction, entered remarks: Testing - Mark for corr, clicked Next', status: 'PASSED' });
     await base.Texthome('Mark for Correction');
@@ -230,7 +230,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Request for closure');
     await base.threadhalf();
@@ -255,7 +255,7 @@ process.on('unhandledRejection', err => {
     await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();
 
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     await base.Texthome('Close Application');
     await base.threadhalf();

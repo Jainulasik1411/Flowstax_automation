@@ -1,12 +1,11 @@
 /**
  * ============================================================
- *  PARALLEL RUNNER — CentralOps + Nonpo (Runner 18)
+ *  SOLO RUNNER — Nonpo (Runner 18)
  * ============================================================
- *  Runs two tests at the SAME TIME in separate browsers:
- *    1. CentralOps  → duplicatephonenum-flow1.spec.js
- *    2. Nonpo       → Nonpoflow1.spec.js
+ *  Runs one test:
+ *    1. Nonpo → Nonpoflow4.spec.js
  *
- *  ✅ Safe: completely different accounts, different queues
+ *  ℹ️ Solo runner — no safe parallel pair available
  * ============================================================
  */
 
@@ -15,27 +14,23 @@ const path = require('path');
 
 const TESTS = [
   {
-    name: '📱 CentralOps — Duplicate Phone Flow1',
-    file: path.join(__dirname, 'Codes', 'tests', 'CentralOps', 'duplicatephonenum-flow1.spec.js'),
-  },
-  {
-    name: '💰 Nonpo — Flow1',
-    file: path.join(__dirname, 'Codes', 'tests', 'Nonpo', 'Nonpoflow1.spec.js'),
+    name: '💰 Nonpo — Flow4',
+    file: path.join(__dirname, 'Codes', 'tests', 'Nonpo', 'Nonpoflow4.spec.js'),
   },
 ];
 
 const startTime = Date.now();
 
 console.log('\n╔══════════════════════════════════════════════════╗');
-console.log('║      CENTRALOPS + NONPO PARALLEL RUNNER 18      ║');
+console.log('║            NONPO SOLO RUNNER 18                 ║');
 console.log('╚══════════════════════════════════════════════════╝');
-console.log(`\n🚀 Starting ${TESTS.length} tests IN PARALLEL at ${new Date().toLocaleTimeString()}\n`);
+console.log(`\n🚀 Starting test at ${new Date().toLocaleTimeString()}\n`);
 TESTS.forEach((t, i) => console.log(`   [${i + 1}] ${t.name}`));
 console.log('\n──────────────────────────────────────────────────\n');
 
 const results = TESTS.map(t => ({ name: t.name, status: 'RUNNING', duration: null }));
 
-const COLORS = ['\x1b[36m', '\x1b[33m'];
+const COLORS = ['\x1b[36m'];
 const RESET = '\x1b[0m';
 const GREEN = '\x1b[32m';
 const RED = '\x1b[31m';
@@ -91,7 +86,7 @@ Promise.all(promises).then(() => {
   const failed = results.filter(r => r.status !== 'PASSED').length;
 
   console.log('\n╔══════════════════════════════════════════════════╗');
-  console.log('║              PARALLEL RUN SUMMARY               ║');
+  console.log('║                  RUN SUMMARY                    ║');
   console.log('╚══════════════════════════════════════════════════╝\n');
 
   results.forEach((r, i) => {
@@ -101,15 +96,14 @@ Promise.all(promises).then(() => {
   });
 
   console.log('──────────────────────────────────────────────────');
-  console.log(`  Total Tests  : ${TESTS.length}`);
   console.log(`  ${GREEN}Passed${RESET}       : ${passed}`);
   console.log(`  ${RED}Failed${RESET}       : ${failed}`);
   console.log(`  Total Time   : ${totalDuration}s`);
   console.log('──────────────────────────────────────────────────\n');
 
   if (passed === TESTS.length) {
-    console.log(`${GREEN}🎉 ALL TESTS PASSED!${RESET}\n`);
+    console.log(`${GREEN}🎉 TEST PASSED!${RESET}\n`);
   } else {
-    console.log(`${RED}⚠  SOME TESTS FAILED — check logs above${RESET}\n`);
+    console.log(`${RED}⚠  TEST FAILED — check logs above${RESET}\n`);
   }
 });

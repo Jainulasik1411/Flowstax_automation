@@ -1,0 +1,206 @@
+2026-06-04T16:57:56: ══════════════════════════════════════════════════
+2026-06-04T16:57:56:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T16:57:56: ══════════════════════════════════════════════════
+2026-06-04T16:57:56: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T16:57:56: 🧠 Model  : gemma3:4b
+2026-06-04T16:57:56: ══════════════════════════════════════════════════
+2026-06-04T16:57:58: 
+2026-06-04T16:57:58: 🌐 WhatsApp Web opened.
+2026-06-04T16:57:58: ⏳ Waiting for WhatsApp to load...
+2026-06-04T16:58:03: ✅ WhatsApp loaded!
+2026-06-04T16:58:03: 
+2026-06-04T16:58:03: 🎯 Monitoring chats: ❤️Hus❤️ | Gowtham codestx
+2026-06-04T16:58:03: 👂 Monitoring for new messages...
+2026-06-04T16:58:03: 
+2026-06-04T16:58:06: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T16:58:06: 📩 [❤️Hus❤️] New message: "4:49 pm"
+2026-06-04T16:58:06: 
+2026-06-04T16:58:06: 🤖 Asking Ollama: "4:49 pm"
+2026-06-04T16:58:09: 📦 Raw Ollama response: {"model":"gemma3:4b","created_at":"2026-06-04T11:28:09.1200294Z","response":"Hey! Just checking in, how’s your day going so far? 😊","done":true,"done_reason":"stop","context":[105,2430,107,3048,659,4
+2026-06-04T16:58:09: ✅ AI Reply: "Hey! Just checking in, how’s your day going so far? 😊"
+2026-06-04T16:58:11: 📤 Sent: "Hey! Just checking in, how’s your day going so far? 😊"
+2026-06-04T16:58:11: 
+2026-06-04T16:58:13: 🔄 [Gowtham codestx] latest: "4:53 pm"
+2026-06-04T16:58:13: 📩 [Gowtham codestx] New message: "4:53 pm"
+2026-06-04T16:58:13: 
+2026-06-04T16:58:13: 🤖 Asking Ollama: "4:53 pm"
+2026-06-04T16:58:16: 📦 Raw Ollama response: {"model":"gemma3:4b","created_at":"2026-06-04T11:28:16.5777413Z","response":"Hey! Just checking in – how’s your day going so far? 😊","done":true,"done_reason":"stop","context":[105,2430,107,3048,659,
+2026-06-04T16:58:16: ✅ AI Reply: "Hey! Just checking in – how’s your day going so far? 😊"
+2026-06-04T16:58:19: 📤 Sent: "Hey! Just checking in – how’s your day going so far? 😊"
+2026-06-04T16:58:19: 
+2026-06-04T16:59:33: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T16:59:35: 🔄 [Gowtham codestx] latest: "4:53 pm"
+2026-06-04T17:00:29: 📩 [Gowtham codestx] New message: "5:00 pm"
+2026-06-04T17:00:29: 
+2026-06-04T17:00:29: 🤖 Asking Ollama: "5:00 pm"
+2026-06-04T17:00:32: 📦 Raw Ollama response: {"model":"gemma3:4b","created_at":"2026-06-04T11:30:32.4946252Z","response":"Hey! Just checking in - how's your evening going so far? 😊","done":true,"done_reason":"stop","context":[105,2430,107,3048,
+2026-06-04T17:00:32: ✅ AI Reply: "Hey! Just checking in - how's your evening going so far? 😊"
+2026-06-04T17:00:34: 📤 Sent: "Hey! Just checking in - how's your evening going so far? 😊"
+2026-06-04T17:00:34: 
+2026-06-04T17:00:55: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:00:58: 🔄 [Gowtham codestx] latest: "5:00 pm"
+2026-06-04T17:01:13: 📩 [Gowtham codestx] New message: "5:01 pm"
+2026-06-04T17:01:13: 
+2026-06-04T17:01:13: 🤖 Asking Ollama: "5:01 pm"
+2026-06-04T17:01:16: 📦 Raw Ollama response: {"model":"gemma3:4b","created_at":"2026-06-04T11:31:16.7563637Z","response":"Hey! Just checking in - how's your evening going so far? 😊","done":true,"done_reason":"stop","context":[105,2430,107,3048,
+2026-06-04T17:01:16: ✅ AI Reply: "Hey! Just checking in - how's your evening going so far? 😊"
+2026-06-04T17:01:19: 📤 Sent: "Hey! Just checking in - how's your evening going so far? 😊"
+2026-06-04T17:01:19: 
+2026-06-04T17:02:18: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:02:21: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:03:36: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:03:38: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:04:53: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:04:56: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:06:11: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:06:13: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:07:29: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:07:32: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:08:48: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:08:50: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:10:06: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:10:08: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:11:23: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:11:25: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:12:41: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:12:43: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:13:58: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:14:01: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:15:16: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:15:18: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:16:35: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:16:38: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:17:53: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:17:56: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:19:12: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:19:14: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:20:30: 🔄 [❤️Hus❤️] latest: "4:49 pm"
+2026-06-04T17:20:32: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:22:42: ══════════════════════════════════════════════════
+2026-06-04T17:22:42:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:22:42: ══════════════════════════════════════════════════
+2026-06-04T17:22:42: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:22:42: 🧠 Model  : gemma3:4b
+2026-06-04T17:22:42: ══════════════════════════════════════════════════
+2026-06-04T17:22:50: ══════════════════════════════════════════════════
+2026-06-04T17:22:50:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:22:50: ══════════════════════════════════════════════════
+2026-06-04T17:22:50: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:22:50: 🧠 Model  : gemma3:4b
+2026-06-04T17:22:50: ══════════════════════════════════════════════════
+2026-06-04T17:22:58: ══════════════════════════════════════════════════
+2026-06-04T17:22:58:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:22:58: ══════════════════════════════════════════════════
+2026-06-04T17:22:58: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:22:58: 🧠 Model  : gemma3:4b
+2026-06-04T17:22:58: ══════════════════════════════════════════════════
+2026-06-04T17:23:06: ══════════════════════════════════════════════════
+2026-06-04T17:23:06:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:23:06: ══════════════════════════════════════════════════
+2026-06-04T17:23:06: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:23:06: 🧠 Model  : gemma3:4b
+2026-06-04T17:23:06: ══════════════════════════════════════════════════
+2026-06-04T17:23:15: ══════════════════════════════════════════════════
+2026-06-04T17:23:15:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:23:15: ══════════════════════════════════════════════════
+2026-06-04T17:23:15: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:23:15: 🧠 Model  : gemma3:4b
+2026-06-04T17:23:15: ══════════════════════════════════════════════════
+2026-06-04T17:23:22: ══════════════════════════════════════════════════
+2026-06-04T17:23:22:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:23:22: ══════════════════════════════════════════════════
+2026-06-04T17:23:22: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:23:22: 🧠 Model  : gemma3:4b
+2026-06-04T17:23:22: ══════════════════════════════════════════════════
+2026-06-04T17:23:30: ══════════════════════════════════════════════════
+2026-06-04T17:23:30:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:23:30: ══════════════════════════════════════════════════
+2026-06-04T17:23:30: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:23:30: 🧠 Model  : gemma3:4b
+2026-06-04T17:23:30: ══════════════════════════════════════════════════
+2026-06-04T17:23:38: ══════════════════════════════════════════════════
+2026-06-04T17:23:38:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:23:38: ══════════════════════════════════════════════════
+2026-06-04T17:23:38: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:23:38: 🧠 Model  : gemma3:4b
+2026-06-04T17:23:38: ══════════════════════════════════════════════════
+2026-06-04T17:23:46: ══════════════════════════════════════════════════
+2026-06-04T17:23:46:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:23:46: ══════════════════════════════════════════════════
+2026-06-04T17:23:46: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:23:46: 🧠 Model  : gemma3:4b
+2026-06-04T17:23:46: ══════════════════════════════════════════════════
+2026-06-04T17:23:54: ══════════════════════════════════════════════════
+2026-06-04T17:23:54:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:23:54: ══════════════════════════════════════════════════
+2026-06-04T17:23:54: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:23:54: 🧠 Model  : gemma3:4b
+2026-06-04T17:23:54: ══════════════════════════════════════════════════
+2026-06-04T17:24:02: ══════════════════════════════════════════════════
+2026-06-04T17:24:02:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:24:02: ══════════════════════════════════════════════════
+2026-06-04T17:24:02: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:02: 🧠 Model  : gemma3:4b
+2026-06-04T17:24:02: ══════════════════════════════════════════════════
+2026-06-04T17:24:10: ══════════════════════════════════════════════════
+2026-06-04T17:24:10:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:24:10: ══════════════════════════════════════════════════
+2026-06-04T17:24:10: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:10: 🧠 Model  : gemma3:4b
+2026-06-04T17:24:10: ══════════════════════════════════════════════════
+2026-06-04T17:24:19: ══════════════════════════════════════════════════
+2026-06-04T17:24:19:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:24:19: ══════════════════════════════════════════════════
+2026-06-04T17:24:19: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:19: 🧠 Model  : gemma3:4b
+2026-06-04T17:24:19: ══════════════════════════════════════════════════
+2026-06-04T17:24:27: ══════════════════════════════════════════════════
+2026-06-04T17:24:27:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:24:27: ══════════════════════════════════════════════════
+2026-06-04T17:24:27: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:27: 🧠 Model  : gemma3:4b
+2026-06-04T17:24:27: ══════════════════════════════════════════════════
+2026-06-04T17:24:34: ══════════════════════════════════════════════════
+2026-06-04T17:24:34:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:24:34: ══════════════════════════════════════════════════
+2026-06-04T17:24:34: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:34: 🧠 Model  : gemma3:4b
+2026-06-04T17:24:34: ══════════════════════════════════════════════════
+2026-06-04T17:24:42: ══════════════════════════════════════════════════
+2026-06-04T17:24:42:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:24:42: ══════════════════════════════════════════════════
+2026-06-04T17:24:42: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:42: 🧠 Model  : gemma3:4b
+2026-06-04T17:24:42: ══════════════════════════════════════════════════
+2026-06-04T17:24:50: ══════════════════════════════════════════════════
+2026-06-04T17:24:50:   WhatsApp AI Bot — Ollama + Gemma 3 (Free)
+2026-06-04T17:24:50: ══════════════════════════════════════════════════
+2026-06-04T17:24:50: 🎯 Chats : ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:50: 🧠 Model  : gemma3:4b
+2026-06-04T17:24:50: ══════════════════════════════════════════════════
+2026-06-04T17:24:52: 
+2026-06-04T17:24:52: 🌐 WhatsApp Web opened.
+2026-06-04T17:24:52: ⏳ Waiting for WhatsApp to load...
+2026-06-04T17:24:56: ✅ WhatsApp loaded!
+2026-06-04T17:24:56: 
+2026-06-04T17:24:56: 🎯 Monitoring chats: ❤️Hus❤️ | Gowtham codestx
+2026-06-04T17:24:56: 👂 Monitoring for new messages...
+2026-06-04T17:24:56: 
+2026-06-04T17:24:58: 🔄 [❤️Hus❤️] latest: "5:24 pm"
+2026-06-04T17:24:58: 📩 [❤️Hus❤️] New message: "5:24 pm"
+2026-06-04T17:24:58: 
+2026-06-04T17:24:58: 🤖 Asking Ollama: "5:24 pm"
+2026-06-04T17:25:01: 📦 Raw Ollama response: {"model":"gemma3:4b","created_at":"2026-06-04T11:55:01.9447789Z","response":"Hey! Just checking in – how’s your evening going so far? 😊","done":true,"done_reason":"stop","context":[105,2430,107,3048,
+2026-06-04T17:25:01: ✅ AI Reply: "Hey! Just checking in – how’s your evening going so far? 😊"
+2026-06-04T17:25:04: 📤 Sent: "Hey! Just checking in – how’s your evening going so far? 😊"
+2026-06-04T17:25:04: 
+2026-06-04T17:25:06: 🔄 [Gowtham codestx] latest: "5:01 pm"
+2026-06-04T17:25:06: 📩 [Gowtham codestx] New message: "5:01 pm"
+2026-06-04T17:25:06: 
+2026-06-04T17:25:06: 🤖 Asking Ollama: "5:01 pm"
+2026-06-04T17:25:09: 📦 Raw Ollama response: {"model":"gemma3:4b","created_at":"2026-06-04T11:55:09.9222749Z","response":"Hey! Just checking in, how’s your evening going so far? 😊","done":true,"done_reason":"stop","context":[105,2430,107,3048,6
+2026-06-04T17:25:09: ✅ AI Reply: "Hey! Just checking in, how’s your evening going so far? 😊"
+2026-06-04T17:25:12: 📤 Sent: "Hey! Just checking in, how’s your evening going so far? 😊"
+2026-06-04T17:25:12: 
+2026-06-04T17:26:27: 🔄 [❤️Hus❤️] latest: "5:24 pm"
+2026-06-04T17:26:30: 🔄 [Gowtham codestx] latest: "5:01 pm"

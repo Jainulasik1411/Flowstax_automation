@@ -1,0 +1,6 @@
+2026/06/04-17:31:08.832 463c Reusing MANIFEST C:\TestClaudeFile\WhatsAppAI\whatsapp-profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/06/04-17:31:08.842 463c Recovering log #8
+2026/06/04-17:31:08.847 463c Reusing old log C:\TestClaudeFile\WhatsAppAI\whatsapp-profile\Default\Local Storage\leveldb/000008.log 
+2026/06/04-17:32:26.544 72f4 Level-0 table #11: started
+2026/06/04-17:32:26.559 72f4 Level-0 table #11: 12079 bytes OK
+2026/06/04-17:32:26.565 72f4 Delete type=0 #8

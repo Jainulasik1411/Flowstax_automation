@@ -94,7 +94,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Submit - View - Edit', desc: 'Clicked Next, tab nav (50), Eye, History, Edit: phone 678656565, phone4 95656565, 1 upload, Next, History', status: 'PASSED' });
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -125,13 +125,13 @@ process.on('unhandledRejection', err => {
     await base.TabIndex(3);
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
     await base.typing('Testing - Mark for corr');
@@ -146,7 +146,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch Re-login - Application Corrected', desc: 'Logged in as branch, tab nav (50), Application Corrected: name Flow5, email tricode@gmail.com, Next', status: 'PASSED' });
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Application Corrected');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(2, 'Flow5');
@@ -171,13 +171,13 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action 2');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Verify and Activate');
     await base.threadone();
         await base.radiobutton(1);
@@ -186,7 +186,7 @@ process.on('unhandledRejection', err => {
     await base.typing('Testing - Verify and activate');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Authorize');
     await base.threadhalf();
     await base.typing('Testing - Authorize');
@@ -201,7 +201,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch Final Login', desc: 'Logged in as branch for final verification, tab navigation (50)', status: 'PASSED' });
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     console.log('✅ duplicatephonenum-flow1 completed successfully!');
 

@@ -48,7 +48,7 @@ process.on('unhandledRejection', err => {
 
     await base.page.click("xpath=(//*[@autocomplete='off'])[2]");
     await base.threadhalf();
-    await base.page.click("xpath=(//*[@role='button'])[12]");
+    await base.page.click("xpath=(//*[@role='button'])[4]");
     await base.threadhalf();
     await base.page.click("xpath=//*[text()='OK']");
     await base.threadhalf();

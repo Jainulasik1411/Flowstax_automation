@@ -62,7 +62,7 @@ process.on('unhandledRejection', err => {
 
     testSteps.push({ title: 'Submit - View - Edit', desc: 'Clicked Next, tab nav (50)+1 Tab, Eye, History, Edit: phone 99999999, toggle checkboxes 1,2,11, Next, History', status: 'PASSED' });
     await base.NextButton();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.page.keyboard.press('Tab');
     await base.EyeButton();
     await base.threadone();
@@ -97,13 +97,13 @@ process.on('unhandledRejection', err => {
     await base.TabIndex(6);
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
     await base.typing('Testing - Mark for corr');
@@ -118,7 +118,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Admin Login - Reject', desc: 'Logged in as admin, tab nav (50), Reject, Next', status: 'PASSED' });
     await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Reject');
     await base.threadhalf();
     await base.typing('Testing - Reject');

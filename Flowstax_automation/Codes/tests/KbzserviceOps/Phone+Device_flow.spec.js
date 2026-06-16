@@ -61,7 +61,6 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.DateclickOk(9);
     await base.thread();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
     await base.radiobutton(2);
     await base.threadhalf();
@@ -70,12 +69,15 @@ process.on('unhandledRejection', err => {
 
 const uniqueValue = 'S5DS6D86_' + Date.now();
 
-await base.inputareasindex(5, uniqueValue);   
+await base.inputareasindex(3, uniqueValue);   
     await base.threadone();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[5]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadone();
+     await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.threadone();
+
     await base.inputareasindex(8, '1200');
     await base.threadone();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[9]", "C:\\Users\\jainu\\Downloads\\test.png");
@@ -97,7 +99,7 @@ await base.inputareasindex(5, uniqueValue);
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit - Assign to TSO', desc: 'Tab navigation, Eye, History, Edit: updated phone/name/doc/currency/balance, Next, Assign to TSO: radio buttons 1/3/5, remarks, Next', status: 'PASSED' });
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -161,8 +163,7 @@ await base.inputareasindex(5, uniqueValue);
     await base.threadone();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(50);
-        await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.threadhalf();
 
     await base.Texthome('Mark for Correction');
@@ -179,12 +180,12 @@ await base.inputareasindex(5, uniqueValue);
     testSteps.push({ title: 'Login - BranchTeam - Application Corrected', desc: 'Logged in, tab navigation, Application Corrected: updated NRC, doc, phone, balance, Next', status: 'PASSED' });
     await base.performLogin('BranchTeam_KBZPay@gmail.com', '98DjpLo4WVsdI5HILPVI');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Application Corrected');
     await base.threadhalf();
 const uniqueValue2 = 'S5DS6D86_' + Date.now();
 
-await base.inputareasindex(5, uniqueValue2);
+await base.inputareasindex(3, uniqueValue2);
     await base.threadhalf();
 
 // e.g., 493099    await base.threadone();
@@ -207,7 +208,7 @@ await base.inputareasindex(5, uniqueValue2);
     await base.performLogin('TSO_KBZPay@gmail.com', 'i00TLMvg~OWa3wW@xCE7');
     await base.thread();
     await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
         await base.threadone();
 
     await base.threedott2();
@@ -226,7 +227,7 @@ await base.inputareasindex(5, uniqueValue2);
     testSteps.push({ title: 'Login - closeloopteam - Update', desc: 'Logged in as closeloopteam, tab navigation, Update: uploaded doc, remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Update');
     await base.threadhalf();
     await base.uploadFile("xpath=(//*[@autocomplete='off'])[1]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
@@ -258,7 +259,7 @@ await base.inputareasindex(5, uniqueValue2);
     await base.threadone();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
         await base.threadone();
 
     await base.Texthome('Resolve');
@@ -274,7 +275,7 @@ await base.inputareasindex(5, uniqueValue2);
     testSteps.push({ title: 'Login - closeloopteam - Close', desc: 'Logged in as closeloopteam, tab navigation, Close: remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
         await base.threadhalf();
 

@@ -59,7 +59,12 @@ process.on('unhandledRejection', err => {
     await base.page.click("xpath=(//*[@autocomplete='off'])[4]");
     await base.threadhalf();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[4]", '9898454598');
+        await base.threadhalf();
+
+            await base.tabNavigation(5);
+
     await base.thread();
+
     await base.radiobutton(4);
     await base.thread();
     await base.clickRoleButtonByIndex(3);
@@ -88,7 +93,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Submit Form — Record Created', desc: 'Clicked Next to submit. Record created successfully', status: 'PASSED' });
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
 
     testSteps.push({ title: 'View and Edit Record', desc: 'Clicked Eye, checked History, clicked Edit, updated phone: 884415548, name: Flowthree, toggled checkboxes, entered ID: OLD84454', status: 'PASSED' });
     await base.EyeButton();
@@ -133,13 +138,13 @@ process.on('unhandledRejection', err => {
     await base.TabIndex(5);
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.threedott();
     await base.threadhalf();
     await base.Texthome('Escalate');
@@ -156,7 +161,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'SAO Login — Edit and Application Corrected', desc: 'Logged in as SAO, edited record, clicked Application Corrected', status: 'PASSED' });
     await base.performLogin('SAO_COPS_Stag@gmail.com', '6xXoKo@se0GUqZQIeWwi');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadhalf();
     await base.EditButton();
@@ -187,7 +192,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'KYC1 Re-login — Update', desc: 'Logged in as KYC1, clicked Update with remarks: Testing - Update', status: 'PASSED' });
     await base.performLogin('KYC1_COPS_Stag@gmail.com', 'dZnZGgFV!kROcvmyDRaf');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Update');
     await base.threadhalf();
     await base.typing('Testing - Update');
@@ -210,7 +215,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Rework');
     await base.threadhalf();
     await base.typing('Rework');
@@ -224,7 +229,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'KYC1 Re-login — Rework Completed', desc: 'Logged in as KYC1, clicked Rework Completed', status: 'PASSED' });
     await base.performLogin('KYC1_COPS_Stag@gmail.com', 'dZnZGgFV!kROcvmyDRaf');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Rework completed');
     await base.threadhalf();
     await base.typing('Rework completed');
@@ -238,7 +243,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'KYC2 Re-login — Complete', desc: 'Logged in as KYC2, clicked Complete, selected approval, entered remarks', status: 'PASSED' });
     await base.performLogin('KYC2_COPS_Stag@gmail.com', 'EDaFiUnEMTN#~g96vovH');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Complete');
     await base.threadhalf();
     await base.radiobutton(1);
@@ -254,7 +259,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch Final Login — Verify Full History', desc: 'Logged in as branch, opened completed record, verified full lifecycle History', status: 'PASSED' });
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');

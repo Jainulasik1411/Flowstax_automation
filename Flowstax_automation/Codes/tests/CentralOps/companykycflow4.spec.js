@@ -68,7 +68,7 @@ process.on('unhandledRejection', err => {
 
     testSteps.push({ title: 'Submit Form - View and Edit', desc: 'Clicked Next, tab navigation (50), Eye, History, Edit: phone 99999999, toggle checkboxes 5,8,9, 3 more uploads, Next', status: 'PASSED' });
     await base.NextButton();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -106,13 +106,13 @@ process.on('unhandledRejection', err => {
     await base.TabIndex(6);
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Start Action');
     await base.threadhalf();
     await base.typing('Testing - Start action');
     await base.NextButton();
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Mark for Correction');
     await base.threadhalf();
     await base.typing('Testing - Mark for corr');
@@ -127,7 +127,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch Re-login - Application Corrected', desc: 'Logged in as branch, tab navigation (50), Application Corrected, company: Flow1, radiobutton(2), Next', status: 'PASSED' });
     await base.performLogin('branch_COPS_stag@gmail.com', 'olvH~jMjqdmX-lYdecx3');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Application Corrected');
     await base.threadhalf();
     await base.clearAndTypeAutoCompleteByIndex(3, 'Flow1');
@@ -153,7 +153,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Update');
     await base.threadhalf();
     await base.typing('Testing - Update');
@@ -176,7 +176,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.threadhalf();
     await base.textpath('Pull');
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Rework');
     await base.threadhalf();
     await base.typing('Testing - Rework');
@@ -191,7 +191,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'KYC2 Re-login - Rework Completed', desc: 'Logged in as KYC2, tab navigation (50), Rework Completed, Next', status: 'PASSED' });
     await base.performLogin('KYC2_COPS_Stag@gmail.com', 'EDaFiUnEMTN#~g96vovH');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Rework Completed');
     await base.threadhalf();
     await base.typing('Testing - Rework Completed');
@@ -205,7 +205,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'KYC1 Re-login - Complete', desc: 'Logged in as KYC1, tab navigation (50), Complete, Next', status: 'PASSED' });
     await base.performLogin('KYC1_COPS_Stag@gmail.com', 'dZnZGgFV!kROcvmyDRaf');
     await base.thread();
-    await base.tabNavigation(50);
+    await base.tabNavigation1();
     await base.Texthome('Complete');
     await base.threadhalf();
     await base.typing('Testing - Complete');

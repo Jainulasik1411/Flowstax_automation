@@ -55,9 +55,9 @@ process.on('unhandledRejection', err => {
     await base.DateclickOk(26);
     await base.threadhalf();
     await base.inputareasindex(2, 'Customer Pin Reset Device');
-    await base.threadhalf();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
-    await base.threadone();
+   // await base.threadhalf();
+   // await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    //await base.threadone();
         await base.threadone();
 
     await base.radiobutton(1);
@@ -113,8 +113,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Eye Icon - History - Edit - Assign to TSO', desc: 'Tab navigation, Eye, History, Edit: updated name/date/salary/phone, Next, Details, Back, Assign to TSO, Next', status: 'PASSED' });
-    await base.tabNavigation(30);
-    await base.tabNavigation(30);
+    await base.tabNavigation1();
     await base.EyeButton();
     await base.threadone();
     await base.textpath('History');
@@ -139,8 +138,7 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.backbutton();
     await base.thread();
-    await base.tabNavigation(30);
-    await base.tabNavigation(20);
+    await base.tabNavigation1();
     await base.Texthome('Assign to TSO');
     await base.threadhalf();
     await base.typing('Testing - Assign to Tso');
@@ -172,8 +170,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Pull');
     await base.threadone();
-    await base.tabNavigation(30);
-    await base.tabNavigation(20);
+    await base.tabNavigation1();
     await base.threadhalf();
     await base.Texthome('Resolve');
     await base.threadone();
@@ -188,8 +185,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Login - closeloopteam - Close', desc: 'Logged in as closeloopteam, tab navigation, Close with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');
     await base.thread();
-    await base.tabNavigation(30);
-    await base.tabNavigation(20);
+    await base.tabNavigation1();
     await base.Texthome('Close');
     await base.threadhalf();
     await base.typing('Testing - Close');

@@ -1,0 +1,13 @@
+{
+  "name": "whatsapp-ai-bot",
+  "version": "1.0.0",
+  "description": "Free AI-powered WhatsApp auto-reply using Ollama + Playwright",
+  "main": "reply.js",
+  "scripts": {
+    "start": "node reply.js"
+  },
+  "dependencies": {
+    "playwright": "^1.44.0",
+    "node-fetch": "^2.7.0"
+  }
+}
