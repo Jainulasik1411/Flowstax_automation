@@ -129,8 +129,10 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.NextButton();
     await base.thread();
-    await base.backbutton();
+    //await base.backbutton();
     await base.thread();
+        await base.thread();
+
     await base.performLogout();
     await base.threadone();
     await base.threadhalf();
@@ -160,6 +162,7 @@ process.on('unhandledRejection', err => {
     await base.NextButton();
     await base.thread();
     await base.performLogout();
+    await base.threadone();
     await base.threadone();
 
     testSteps.push({ title: 'Admin Login — Reject', desc: 'Logged in as admin, clicked Reject, entered remarks: Testing - Reject, clicked Next', status: 'PASSED' });

@@ -88,10 +88,12 @@ await base.inputareasindex(3, uniqueValue);
 
         await base.inputareasindex(7, 'No reason');
     await base.threadhalf();
+    await base.threadhalf();
 
     await base.inputareasindex(9, '2/96,Australia ');
     await base.threadhalf();
         await base.uploadFile("xpath=(//*[@autocomplete='off'])[10]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.threadhalf();
     await base.threadhalf();
 
     await base.inputareasindex(12, 'John');
@@ -151,9 +153,9 @@ await base.inputareasindex(3, uniqueValue);
     await base.threadhalf();
     await base.textpath('Details');
     await base.threadone();
-    await base.backbutton();
+   // await base.backbutton();
     await base.threadone();
-    await base.tabNavigation1();
+   // await base.tabNavigation1();
     await base.Texthome('Assign to TSO');
     await base.threadhalf();
     await base.radiobutton(1);

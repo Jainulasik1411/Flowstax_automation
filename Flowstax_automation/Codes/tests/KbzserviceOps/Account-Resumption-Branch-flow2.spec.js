@@ -201,6 +201,7 @@ await base.inputareasindex(3, Date.now().toString().slice(-6));
     testSteps.push({ title: 'Logout - BranchTeam', desc: 'Logged out from BranchTeam account', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
+    await base.threadone();
 
     testSteps.push({ title: 'Login - closeloopteam - Close', desc: 'Logged in, tab navigation, Close with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');

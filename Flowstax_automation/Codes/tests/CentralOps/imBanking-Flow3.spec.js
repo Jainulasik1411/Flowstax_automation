@@ -42,6 +42,8 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[3]", '');
     await base.threadhalf();
+                             //   await base.tabNavigation(6);
+
     await base.page.fill("xpath=(//*[@autocomplete='off'])[3]", 'Stax4@gmail.com');
     await base.threadhalf();
     const emailValue = await base.page.inputValue("xpath=(//*[@autocomplete='off'])[3]");
@@ -111,6 +113,8 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.performLogout();
     await base.threadone();
+        await base.threadone();
+
 
     await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();

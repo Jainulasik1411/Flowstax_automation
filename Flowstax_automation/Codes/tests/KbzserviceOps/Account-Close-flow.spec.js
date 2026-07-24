@@ -38,6 +38,8 @@ process.on('unhandledRejection', err => {
     await base.thread();
     await base.page.waitForTimeout(2000);
 
+    //await base.performLogout();
+
     testSteps.push({ title: 'Add New - Account Close', desc: 'Clicked Add New, selected Account Close, filled phone: 9455665111, date, name, uploaded docs, branch 2/LAKANA/T, address, guarantor, salary, NRC, reason', status: 'PASSED' });
     await base.clickAddNew();
     await base.threadhalf();
@@ -103,6 +105,7 @@ await base.inputareasindex(3, timestamp);
         await base.inputareasindex(7, 'No reason as of now');
     await base.threadhalf();
 
+    await base.threadhalf();
 
     await base.inputareasindex(9, '8/96,North America');
     await base.threadone();
@@ -161,12 +164,12 @@ await base.inputareasindex(3, timestamp);
     await base.textpath('History');
     await base.threadhalf();
     await base.textpath('Details');
-    await base.threadone();
-    await base.backbutton();
+   // await base.threadone();
+   // await base.backbutton();
     await base.thread();
-    await base.tabNavigation1();
-    await base.threadhalf();
-    await base.threadhalf();
+  //  await base.tabNavigation1();
+    // await base.threadhalf();
+    // await base.threadhalf();
 
     testSteps.push({ title: 'Assign to TSO', desc: 'Clicked Assign to TSO, selected radio buttons 1/3/5, clicked Next', status: 'PASSED' });
     await base.Texthome('Assign to TSO');
@@ -181,6 +184,8 @@ await base.inputareasindex(3, timestamp);
     await base.thread();
 
     testSteps.push({ title: 'Logout - BranchTeam', desc: 'Logged out from BranchTeam account', status: 'PASSED' });
+        await base.page.waitForTimeout(2000);
+
     await base.performLogout();
     await base.threadone();
 
@@ -212,6 +217,8 @@ await base.inputareasindex(3, timestamp);
     await base.thread();
     await base.tabNavigation1();
 
+    
+
     console.log('✅ Account-Close-flow completed successfully!');
 
   } catch (error) {
@@ -225,4 +232,6 @@ await base.inputareasindex(3, timestamp);
     const endTime = Date.now();
     generateKYCReport('kbz_Account-Close-flow', status, startTime, endTime, testSteps, errorDetails);
   }
+
+  
 })();

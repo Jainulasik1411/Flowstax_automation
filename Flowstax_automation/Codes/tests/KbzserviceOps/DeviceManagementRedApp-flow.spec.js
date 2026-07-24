@@ -118,9 +118,9 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.textpath('Details');
     await base.threadone();
-    await base.backbutton();
-    await base.thread();
-    await base.tabNavigation1();
+    // await base.backbutton();
+    // await base.thread();
+    // await base.tabNavigation1();
     await base.Texthome('Escalate');
     await base.threadhalf();
     await base.typing('Testing - Escalate');
@@ -129,8 +129,9 @@ process.on('unhandledRejection', err => {
     await base.thread();
 
     testSteps.push({ title: 'Logout - BranchTeam', desc: 'Logged out from BranchTeam account', status: 'PASSED' });
-    await base.performLogout();
     await base.threadone();
+
+    await base.performLogout();
 
     testSteps.push({ title: 'Login - closeloopteam - Close', desc: 'Logged in as closeloopteam, tab navigation, Close with remarks, Next', status: 'PASSED' });
     await base.performLogin('closeloopteam@gmail.com', 'Nw5ZQMJNx9uN85AJb0n0');

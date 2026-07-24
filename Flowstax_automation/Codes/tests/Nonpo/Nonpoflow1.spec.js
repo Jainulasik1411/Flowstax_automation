@@ -128,11 +128,11 @@ await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\
     testSteps.push({ title: 'Back Button - Submit 1 - Duplicate Row - Submit 2', desc: 'Back button[4], tab navigation (50), Submit 1, Duplicate Row, Next, Submit 2', status: 'PASSED' });
     await base.threadone();
     await base.wait(2);
-    await base.page.click("xpath=(//*[@role='button'])[4]");
-    await base.thread();
+    await base.page.click("xpath=(//*[@role='button'])[5]");
+   // await base.thread();
     await base.thread();
     await base.tabNavigation(50);
-    await base.thread();
+//await base.thread();
     await base.page.click("xpath=(//*[text()='Submit'])[1]");
     await base.threadhalf();
     await base.page.click("xpath=(//*[text()='Show menu'])[3]");
@@ -144,7 +144,7 @@ await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\
 
     await base.NextButton();
     await base.thread();
-    //await base.page.click("xpath=(//*[text()='Submit'])[1]");
+   // await base.page.click("xpath=(//*[text()='Submit'])[1]");
     await base.thread();
 
     testSteps.push({ title: 'Logout - branch_npo', desc: 'Logged out from branch_npo account', status: 'PASSED' });
@@ -225,7 +225,7 @@ await base.uploadFile("xpath=(//*[@data-semantics-role='text-field'])[32]", "C:\
     await base.thread();
     await base.page.click("xpath=//*[@role='button']");
     await base.threadone();
-    await base.page.click("xpath=(//*[@role='button'])[6]");
+  //  await base.page.click("xpath=(//*[@role='button'])[6]");
     await base.thread();
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
     await base.threadone();

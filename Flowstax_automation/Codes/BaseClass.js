@@ -401,12 +401,12 @@ class BaseClass {
 
   async performLogout() {
     await this.page.evaluate(() => {
-      const button = document.evaluate("(//*[@role='button'])[3]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+      const button = document.evaluate("(//*[@role='button'])[2]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
       if (button) button.click();
     });
     await this.page.waitForTimeout(1000);
     await this.page.evaluate(() => {
-      const group = document.evaluate("//*[@role='group']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+      const group = document.evaluate("(//*[@role='group'])[2]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
       if (group) group.click();
     });
     await this.page.waitForTimeout(2000);
@@ -578,10 +578,10 @@ class BaseClass {
   async threedot2() {
     await this.page.waitForTimeout(2000);
     try {
-      await this.page.click("xpath=(//*[@tabindex='0'])[16]", { timeout: 5000 });
+      await this.page.click("xpath=(//*[@tabindex='0'])[17]", { timeout: 5000 });
     } catch (error) {
       await this.page.evaluate(() => {
-        const element = document.evaluate("(//*[@tabindex='0'])[16]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+        const element = document.evaluate("(//*[@tabindex='0'])[17]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
         if (element) element.click();
       });
     }
@@ -590,7 +590,7 @@ class BaseClass {
   async threedott() {
     await this.page.waitForTimeout(2000);
     try {
-      await this.page.click("xpath=(//*[@tabindex='0'])[17]", { timeout: 5000 });
+      await this.page.click("xpath=(//*[@tabindex='0'])[18]", { timeout: 5000 });
     } catch (error) {
       await this.page.evaluate(() => {
         const element = document.evaluate("(//*[@tabindex='0'])[18]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
@@ -603,7 +603,7 @@ class BaseClass {
   async threedott2() {
     await this.page.waitForTimeout(2000);
     try {
-      await this.page.click("xpath=(//*[@tabindex='0'])[18]", { timeout: 5000 });
+      await this.page.click("xpath=(//*[@tabindex='0'])[19]", { timeout: 5000 });
     } catch (error) {
       await this.page.evaluate(() => {
         const element = document.evaluate("(//*[@tabindex='0'])[18]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;

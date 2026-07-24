@@ -61,7 +61,7 @@ process.on('unhandledRejection', err => {
     await base.page.fill("xpath=(//*[@autocomplete='off'])[4]", '9898454598');
         await base.threadhalf();
 
-            await base.tabNavigation(5);
+           // await base.tabNavigation(5);
 
     await base.thread();
 
@@ -224,6 +224,7 @@ process.on('unhandledRejection', err => {
 
     testSteps.push({ title: 'KYC2 Logout', desc: 'Logged out from KYC2 account', status: 'PASSED' });
     await base.performLogout();
+    await base.threadone();
     await base.threadone();
 
     testSteps.push({ title: 'KYC1 Re-login — Rework Completed', desc: 'Logged in as KYC1, clicked Rework Completed', status: 'PASSED' });

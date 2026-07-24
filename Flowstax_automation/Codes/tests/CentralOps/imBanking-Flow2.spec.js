@@ -44,6 +44,8 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.page.fill("xpath=(//*[@autocomplete='off'])[3]", 'Stax4@gmail.com');
     await base.threadhalf();
+                            await base.tabNavigation(6);
+
     await base.threadhalf();
     await base.page.click("xpath=(//*[@autocomplete='off'])[4]");
     await base.threadhalf();

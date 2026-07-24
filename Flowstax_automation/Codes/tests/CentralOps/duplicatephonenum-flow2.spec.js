@@ -288,7 +288,7 @@ process.on('unhandledRejection', err => {
     await base.performLogout();
     await base.threadone();
 
-    await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$BYNZA1$2Zeyra');
+    await base.performLogin('admin_COPS_Stag@gmail.com', '~h1Fl$$BYNZA1$2Zeyra');
     await base.thread();
 
     await base.tabNavigation1();

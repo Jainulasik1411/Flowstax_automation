@@ -149,6 +149,15 @@ process.on('unhandledRejection', err => {
     await base.clearAndTypeAutoCompleteByIndex(1, '884415548');
     await base.threadone();
 
+    // await base.tabNavigation();
+
+     await base.clickRoleButtonByIndex(5);
+    await base.threadhalf();
+
+    await base.textpath('PHALANA');
+    await base.threadhalf();
+
+
     await base.clickCheckboxByIndex(7);
     await base.threadhalf();
 
@@ -158,20 +167,15 @@ process.on('unhandledRejection', err => {
     await base.clickCheckboxByIndex(9);
     await base.thread();
 
-    await base.clickRoleButtonByIndex(4);
-    await base.threadhalf();
+    // await base.clickRoleButtonByIndex(4);
+    // await base.threadhalf();
 
-    await base.textpath('3');
-    await base.threadhalf();
+    // await base.textpath('3');
+    // await base.threadhalf();
 
-    await base.clickRoleButtonByIndex(5);
-    await base.threadhalf();
-
-    await base.textpath('BAGALA');
-    await base.threadhalf();
-
-    await base.clearAndTypeAutoCompleteByIndex(5, '956565');
-    await base.threadhalf();
+   
+    // await base.clearAndTypeAutoCompleteByIndex(5, '956565');
+    // await base.threadhalf();
     await base.threadone();
 
     testSteps.push({ title: 'Save Edit — Verify History', desc: 'Clicked Next to save edit. Verified History tab shows edit entry', status: 'PASSED' });
@@ -183,6 +187,8 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Branch User Logout', desc: 'Logged out from branch user account', status: 'PASSED' });
     await base.performLogout();
     await base.threadone();
+        await base.threadone();
+
 
     testSteps.push({ title: 'KYC1 Login — Pull Record', desc: 'Logged in as KYC1_COPS_Stag@gmail.com, selected KYC Update queue, pulled record', status: 'PASSED' });
     await base.performLogin('KYC1_COPS_Stag@gmail.com', 'dZnZGgFV!kROcvmyDRaf');

@@ -133,7 +133,7 @@ process.on('unhandledRejection', err => {
     testSteps.push({ title: 'Back Button - Submit 1 - Update Desc & Qty - Duplicate Row - Submit 2', desc: 'Back button[4], tab navigation (50), Submit 1, update desc and qty 96.11, Duplicate Row, Next, Submit 2', status: 'PASSED' });
     await base.threadone();
     await base.wait(2);
-    await base.page.click("xpath=(//*[@role='button'])[4]");
+    await base.page.click("xpath=(//*[@role='button'])[5]");
     await base.thread();
     await base.thread();
     await base.tabNavigation(50);
@@ -218,10 +218,9 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.textpath('View Flow');
     await base.thread();
-    await base.thread();
     await base.page.click("xpath=//*[@role='button']");
     await base.threadone();
-    await base.page.click("xpath=(//*[@role='button'])[6]");
+   // await base.page.click("xpath=(//*[@role='button'])[6]");
     await base.thread();
     await base.page.click("xpath=(//*[text()='Approve'])[1]");
     await base.threadone();

@@ -49,6 +49,7 @@ process.on('unhandledRejection', err => {
     await base.radiobutton(2);
     await base.threadhalf();
         await base.threadhalf();
+                            await base.tabNavigation(6);
 
     await base.inputareasindex(3, 'Stax4@gmail.com');
     await base.threadhalf();

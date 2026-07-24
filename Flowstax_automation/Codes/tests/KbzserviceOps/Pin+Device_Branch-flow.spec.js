@@ -52,7 +52,7 @@ process.on('unhandledRejection', err => {
     await base.threadhalf();
     await base.page.click("xpath=(//*[@aria-label='YYYY-MM-DD'])[1]");
     await base.threadhalf();
-    await base.DateclickOk(26);
+    await base.DateclickOk(6);
     await base.threadhalf();
     await base.inputareasindex(2, 'Customer Pin Reset Device');
    // await base.threadhalf();
@@ -75,27 +75,35 @@ process.on('unhandledRejection', err => {
     await base.textpath('Y');
     await base.threadone();
 
-    await base.inputareasindex(5, '561255');
+const unique6Digit = Math.floor(100000 + Math.random() * 900000).toString();
+
+await base.inputareasindex(3, unique6Digit);
     await base.threadhalf();
 
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[6]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[4]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadhalf();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[7]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[5]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
     await base.threadhalf();
-    await base.inputareasindex(8, '5/42,Canada ');
+    await base.inputareasindex(7, '5/42,Canada ');
     await base.threadhalf();
-    await base.inputareasindex(9, 'Smith');
+        await base.uploadFile("xpath=(//*[@autocomplete='off'])[8]", "C:\\Users\\jainu\\Downloads\\Testpdf123.pdf");
+
     await base.threadhalf();
-    await base.inputareasindex(10, '92000');
+    await base.inputareasindex(9, '92000');
     await base.threadhalf();
+        await base.inputareasindex(10, 'william');
+    await base.threadhalf();
+
     await base.inputareasindex(11, '98765432');
     await base.threadhalf();
     await base.inputareasindex(12, 'NIL');
     await base.threadone();
-    await base.uploadFile("xpath=(//*[@autocomplete='off'])[13]", "C:\\Users\\jainu\\Downloads\\test.png");
+    await base.uploadFile("xpath=(//*[@autocomplete='off'])[11]", "C:\\Users\\jainu\\Downloads\\test.png");
     await base.threadhalf();
-    await base.inputareasindex(14, 'No reason as of now');
+    await base.inputareasindex(14, 'No due');
     await base.threadhalf();
+        await base.threadhalf();
+
     await base.inputareasindex(15, 'No error');
     await base.threadhalf();
     await base.clickAutoCompleteByIndex(16);
@@ -122,23 +130,25 @@ process.on('unhandledRejection', err => {
     await base.threadone();
     await base.clearAndTypeAutoCompleteByIndex(2, 'Flow 6 - Kbz ');
     await base.threadhalf();
-    await base.clickAutoCompleteByIndex(3);
+        await base.threadhalf();
+
+    await base.clearAndTypeAutoCompleteByIndex(3, '658902');
     await base.threadhalf();
-    await base.DateclickOk(25);
+    //await base.DateclickOk(6);
     await base.threadone();
-    await base.clearAndTypeAutoCompleteByIndex(10, '75000');
+    await base.clearAndTypeAutoCompleteByIndex(9, '75000');
     await base.threadhalf();
-    await base.clearAndTypeAutoCompleteByIndex(11, '95656565');
+    await base.clearAndTypeAutoCompleteByIndex(10, '95656565');
     await base.threadhalf();
     await base.NextButton();
     await base.threadone();
     await base.textpath('History');
     await base.threadhalf();
     await base.textpath('Details');
-    await base.threadone();
-    await base.backbutton();
+   // await base.threadone();
+   // await base.backbutton();
     await base.thread();
-    await base.tabNavigation1();
+   // await base.tabNavigation1();
     await base.Texthome('Assign to TSO');
     await base.threadhalf();
     await base.typing('Testing - Assign to Tso');

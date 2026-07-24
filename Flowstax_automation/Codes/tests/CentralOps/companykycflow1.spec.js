@@ -171,6 +171,7 @@ process.on('unhandledRejection', err => {
     await base.thread();
     await base.performLogout();
     await base.threadone();
+    await base.threadone();
 
     testSteps.push({ title: 'SAO Login — Edit and Application Corrected', desc: 'Logged in as SAO, edited phone: 95656565, clicked Application Corrected', status: 'PASSED' });
     await base.performLogin('SAO_COPS_Stag@gmail.com', '6xXoKo@se0GUqZQIeWwi');
